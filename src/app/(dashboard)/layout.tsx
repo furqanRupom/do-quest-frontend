@@ -5,15 +5,15 @@ import React from "react"
 
 const RootDashboardLayout = async ({children} : {children: React.ReactNode}) => {
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex min-h-svh bg-background">
         {/* Dashboard Sidebar */}
         <DashboardSidebar />
 
-        <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex min-w-0 flex-1 flex-col">
             {/* DashboardNavbar */}
             <DashboardNavbar />
             {/* Dashboard Content */}
-            <main className="relative flex-1 overflow-y-auto bg-muted/20">
+            <main className="relative flex-1 bg-muted/20">
                 <div
                     className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-primary/[0.04] to-transparent"
                     aria-hidden="true"

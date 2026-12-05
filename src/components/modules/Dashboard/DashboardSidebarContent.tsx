@@ -22,7 +22,7 @@ interface DashboardSidebarContentProps {
 const DashboardSidebarContent = ({dashboardHome, navItems, userInfo} : DashboardSidebarContentProps) => {
     const pathname = usePathname()
   return (
-    <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-border/70 bg-card/60 backdrop-blur-xl md:flex">
+    <aside className="sticky top-0 hidden h-svh w-64 shrink-0 flex-col border-r border-border/70 bg-card/60 backdrop-blur-xl md:flex">
       {/* Logo / Brand */}
       <div className="flex h-16 items-center border-b border-border/70 px-5">
         <Link href="/" className="group flex items-center gap-2.5">
@@ -36,7 +36,7 @@ const DashboardSidebarContent = ({dashboardHome, navItems, userInfo} : Dashboard
       </div>
 
       {/* Navigation Area */}
-      <ScrollArea className="flex-1 px-3 py-5">
+      <ScrollArea className="min-h-0 flex-1 px-3 py-5">
         <nav className="space-y-6">
           {navItems.map((section, sectionId) => (
             <div key={sectionId}>
