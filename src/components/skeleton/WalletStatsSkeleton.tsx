@@ -3,11 +3,11 @@ import { Skeleton } from "../ui/skeleton";
 
 export function WalletStatsSkeleton() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div className="mb-8 grid grid-cols-1 gap-5 md:grid-cols-3">
       {Array.from({ length: 3 }).map((_, i) => (
-        <Card key={i} className="relative overflow-hidden bg-card border-border backdrop-blur-xl">
-          <div className="absolute top-0 left-0 w-[3px] h-full bg-muted" />
-          <CardContent className="p-8 space-y-4">
+        <Card key={i} className="relative overflow-hidden border-border/70 bg-card/70 backdrop-blur-sm">
+          <div className="absolute inset-y-0 left-0 w-[3px] bg-muted" />
+          <CardContent className="space-y-4 p-6">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-8 w-36" />
             <Skeleton className="h-3 w-32" />

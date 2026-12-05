@@ -1,7 +1,6 @@
 "use client"
 import { userLogout } from "@/services/auth.service";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -42,67 +41,63 @@ const DangerZone = () => {
   });
 
   return (
-    <section className="space-y-6">
-      {/* Sign Out Card */}
-      <Card className="flex flex-row justify-between items-center p-6 bg-card border-border backdrop-blur-xl">
+    <section className="divide-y divide-destructive/15">
+      {/* Sign Out Row */}
+      <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-foreground">Sign Out</h3>
-          <p className="text-sm text-muted-foreground">
-            Sign out of your account on this device
+          <h3 className="text-sm font-semibold text-foreground">Sign Out</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Sign out of your account on this device.
           </p>
         </div>
-        <div>
-          <Button
-            onClick={handleLogout}
-            disabled={loggingOut}
-            variant="outline"
-            className="cursor-pointer flex items-center gap-2"
-          >
-            <LogOut className="h-4 w-4" />
-            {loggingOut ? "Signing out…" : "Sign Out"}
-          </Button>
-        </div>
-      </Card>
+        <Button
+          onClick={handleLogout}
+          disabled={loggingOut}
+          variant="outline"
+          className="w-full cursor-pointer sm:w-auto"
+        >
+          <LogOut className="h-4 w-4" />
+          {loggingOut ? "Signing out…" : "Sign Out"}
+        </Button>
+      </div>
 
-      {/* Delete Account Card */}
-      <Card className="bg-destructive/5 border border-destructive/30 backdrop-blur-xl flex flex-row justify-between items-center p-6">
+      {/* Delete Account Row */}
+      <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-foreground">Delete Account</h3>
-          <p className="text-sm text-muted-foreground">
+          <h3 className="text-sm font-semibold text-foreground">Delete Account</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
             Permanently delete your account and all associated data.
           </p>
         </div>
-        <div>
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button className="cursor-pointer flex items-center gap-2" variant="destructive">
-                <Trash className="h-4 w-4" /> Delete Account
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent className="bg-card border-border backdrop-blur-xl">
-              <AlertDialogHeader>
-                <AlertDialogTitle className="text-foreground">Are you absolutely sure?</AlertDialogTitle>
-                <AlertDialogDescription className="text-muted-foreground">
-                  This action cannot be undone. Your account and all associated
-                  data will be permanently deleted.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel className="cursor-pointer bg-muted hover:bg-muted/80 text-foreground border-border">
-                  Cancel
-                </AlertDialogCancel>
-                <AlertDialogAction
-                  onClick={() => mutateAsync()}
-                  disabled={isPending}
-                  className="bg-destructive cursor-pointer text-destructive-foreground hover:bg-destructive/90 flex items-center gap-2"
-                >
-                  {isPending ? "Deleting…" : "Yes, delete my account"}
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </div>
-      </Card>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button className="w-full cursor-pointer sm:w-auto" variant="destructive">
+              <Trash className="h-4 w-4" /> Delete Account
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent className="border-border/70 bg-card/95 backdrop-blur-xl">
+            <AlertDialogHeader>
+              <AlertDialogTitle className="text-foreground">Are you absolutely sure?</AlertDialogTitle>
+              <AlertDialogDescription className="text-muted-foreground">
+                This action cannot be undone. Your account and all associated
+                data will be permanently deleted.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel className="cursor-pointer border-border bg-muted text-foreground hover:bg-muted/80">
+                Cancel
+              </AlertDialogCancel>
+              <AlertDialogAction
+                onClick={() => mutateAsync()}
+                disabled={isPending}
+                className="flex cursor-pointer items-center gap-2 bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              >
+                {isPending ? "Deleting…" : "Yes, delete my account"}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </div>
     </section>
   );
 };

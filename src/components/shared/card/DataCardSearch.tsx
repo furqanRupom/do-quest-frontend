@@ -45,7 +45,7 @@ const DataCardSearch = ({
         value={value}
         onChange={(event) => setValue(event.target.value)}
         placeholder={placeholder}
-        className="h-14 pl-12 pr-10 text-sm bg-card/40 backdrop-blur-xl border-border/50 shadow-sm transition-all focus-visible:bg-card/60 focus-visible:border-primary focus-visible:shadow-[0_0_15px_rgba(0,245,255,0.2)] focus-visible:ring-1 focus-visible:ring-primary/50"
+        className="h-12 rounded-xl border-border/70 bg-card/50 pl-12 pr-10 text-sm shadow-sm backdrop-blur-xl transition-all hover:border-ring/40 focus-visible:border-primary/60 focus-visible:bg-card/70 focus-visible:ring-[3px] focus-visible:ring-primary/20"
         disabled={isLoading}
       />
       {value.length > 0 && (

@@ -29,7 +29,7 @@ export function WalletStats({ wallet, isLoading = false }: WalletStatsProps) {
       subtext: "Ready for withdrawal",
       icon: Wallet,
       bar: "bg-primary",
-      textColor: "text-primary",
+      iconClass: "border-primary/25 bg-primary/10 text-primary",
     },
     {
       label: "Pending Balance",
@@ -37,7 +37,7 @@ export function WalletStats({ wallet, isLoading = false }: WalletStatsProps) {
       subtext: "Processing in 3–5 days",
       icon: Clock,
       bar: "bg-secondary",
-      textColor: "text-secondary",
+      iconClass: "border-secondary/25 bg-secondary/10 text-secondary",
     },
     {
       label: "Total Earnings",
@@ -45,33 +45,39 @@ export function WalletStats({ wallet, isLoading = false }: WalletStatsProps) {
       subtext: "Lifetime achievement",
       icon: TrendingUp,
       bar: "bg-accent",
-      textColor: "text-gray-400",
+      iconClass: "border-accent/30 bg-accent/10 text-accent",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div className="mb-8 grid grid-cols-1 gap-5 md:grid-cols-3">
       {stats.map((stat) => (
         <Card
           key={stat.label}
-          className="relative overflow-hidden bg-card border-border backdrop-blur-xl"
+          className="group relative overflow-hidden border-border/70 bg-card/70 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-[0_18px_50px_-32px_color-mix(in_oklab,var(--foreground)_55%,transparent)]"
         >
           {/* left accent bar */}
-          <div className={`absolute top-0 left-0 w-[3px] h-full ${stat.bar}`} />
+          <div className={`absolute inset-y-0 left-0 w-[3px] ${stat.bar}`} />
 
           <CardContent className="p-6">
-            <p className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3">
-              {stat.label}
-            </p>
+            <div className="mb-4 flex items-center justify-between">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                {stat.label}
+              </p>
+              <span
+                className={`flex size-9 items-center justify-center rounded-lg border ${stat.iconClass}`}
+              >
+                <stat.icon size={16} />
+              </span>
+            </div>
 
-            <h3 className="text-2xl font-black text-foreground mb-2 font-sans tracking-tight">
+            <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {stat.value}
             </h3>
 
-            <div className={`flex items-center gap-2 ${stat.textColor}`}>
-              <stat.icon size={16} />
-              <span className="text-sm font-medium">{stat.subtext}</span>
-            </div>
+            <p className="mt-2 text-xs font-medium text-muted-foreground">
+              {stat.subtext}
+            </p>
           </CardContent>
         </Card>
       ))}

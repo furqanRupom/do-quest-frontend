@@ -1,6 +1,7 @@
 import BountiesTaskTable from "@/components/modules/Admin/BountiesTaskManagement/BountiesTaskTable"
 import {retriveAllTaskBountiesAdmin} from "@/services/bounty.service"
 import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query"
+import PageHeader from "@/components/shared/PageHeader"
 
 const BountiesTaskManagementPage = async ({
   searchParams,
@@ -36,6 +37,11 @@ const BountiesTaskManagementPage = async ({
   })
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <PageHeader
+        eyebrow="Admin"
+        title="Bounties Management"
+        description="Moderate, edit, and track every bounty listed on the platform."
+      />
       <BountiesTaskTable initialQueryString={queryString} />
     </HydrationBoundary>
   )

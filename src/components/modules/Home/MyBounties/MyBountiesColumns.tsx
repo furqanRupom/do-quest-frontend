@@ -4,17 +4,37 @@ import { Button } from "@/components/ui/button"
 import { ITaskAndBounty } from "@/types/bounty.types"
 import { ColumnDef } from "@tanstack/react-table"
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 
-const getStatusVariant = (status: string) => {
+const formatLabel = (value?: string) => {
+  if (!value) return "—"
+  return value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+const getStatusConfig = (status: string) => {
   switch (status) {
     case "ACTIVE":
-      return "default"
+      return "border-primary/40 bg-primary/10 text-primary"
     case "COMPLETED":
-      return "secondary"
+      return "border-secondary/40 bg-secondary/10 text-secondary"
     case "CANCELLED":
-      return "destructive"
+      return "border-destructive/40 bg-destructive/10 text-destructive"
     default:
-      return "outline"
+      return "border-border bg-muted text-muted-foreground"
+  }
+}
+
+const getPaymentConfig = (status?: string) => {
+  switch (status) {
+    case "RELEASED":
+    case "PAID":
+      return "border-primary/40 bg-primary/10 text-primary"
+    case "PENDING":
+      return "border-secondary/40 bg-secondary/10 text-secondary"
+    case "FAILED":
+      return "border-destructive/40 bg-destructive/10 text-destructive"
+    default:
+      return "border-border bg-muted text-muted-foreground"
   }
 }
 
@@ -24,7 +44,7 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
     accessorKey: "title",
     header: "Title",
     cell: ({ row }) => (
-      <span className="font-medium line-clamp-1">
+      <span className="line-clamp-1 font-medium">
         {row.original.title}
       </span>
     ),
@@ -35,7 +55,7 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
     accessorKey: "budget",
     header: "Budget",
     cell: ({ row }) => (
-      <span className="text-sm font-medium">
+      <span className="text-sm font-semibold tabular-nums">
         ${row.original.budget}
       </span>
     ),
@@ -46,8 +66,11 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => (
-      <Badge variant={getStatusVariant(row.original.status)}>
-        {row.original.status}
+      <Badge
+        variant="outline"
+        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getStatusConfig(row.original.status)}`}
+      >
+        {formatLabel(row.original.status)}
       </Badge>
     ),
   },
@@ -57,8 +80,11 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
     accessorKey: "paymentFlowStatus",
     header: "Payment",
     cell: ({ row }) => (
-      <Badge variant="secondary">
-        {row.original.paymentFlowStatus}
+      <Badge
+        variant="outline"
+        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getPaymentConfig(row.original.paymentFlowStatus)}`}
+      >
+        {formatLabel(row.original.paymentFlowStatus)}
       </Badge>
     ),
   },
@@ -69,7 +95,7 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
     header: "Deadline",
     cell: ({ row }) => {
       if (!row.original.deadline) {
-        return <span className="text-muted-foreground">N/A</span>
+        return <span className="text-sm text-muted-foreground">N/A</span>
       }
 
       return (
@@ -87,7 +113,7 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
     header: "Created",
     cell: ({ row }) => {
       if (!row.original.createdAt) {
-        return <span className="text-muted-foreground">N/A</span>
+        return <span className="text-sm text-muted-foreground">N/A</span>
       }
 
       return (
@@ -98,19 +124,19 @@ export const myBountiesColumns: ColumnDef<ITaskAndBounty>[] = [
       )
     },
   },
-{
-  id: "manageSubmissions",
-  header: "Submissions",
-  cell: ({ row }) => {
-    const id = row.original._id || row.original._id
-    return (
-      <Link href={`/my-bounties/${id}/submissions`}>
-        <Button className="cursor-pointer" variant="outline" size="sm">
-          View
-        </Button>
-      </Link>
-    )
+  {
+    id: "manageSubmissions",
+    header: "Submissions",
+    cell: ({ row }) => {
+      const id = row.original._id
+      return (
+        <Link href={`/my-bounties/${id}/submissions`}>
+          <Button className="cursor-pointer gap-1.5" variant="outline" size="sm">
+            View
+            <ArrowUpRight className="size-3.5" />
+          </Button>
+        </Link>
+      )
+    },
   },
-},
-
 ]

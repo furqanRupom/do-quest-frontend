@@ -1,13 +1,26 @@
 import { BarChartData } from "@/types/dashboard.types"
-import { format } from "date-fns"
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
+import { chartAxisProps, chartColors, chartGridProps } from "./charts/chartTheme"
 
 
 
 interface TasksBountiesBarChartProps {
   data: BarChartData[]
+}
+
+// Format in UTC so SSR and the browser render identical month labels.
+const MONTH_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  month: "short",
+  year: "numeric",
+})
+
+function formatMonth(value: string | Date): string {
+  const date = value instanceof Date ? value : new Date(value)
+  if (isNaN(date.getTime())) return "—"
+  return MONTH_FORMATTER.format(date)
 }
 
 const TasksBountiesBarChart = ({ data }: TasksBountiesBarChartProps) => {
@@ -19,7 +32,7 @@ const TasksBountiesBarChart = ({ data }: TasksBountiesBarChartProps) => {
           <CardTitle>Tasks and Bounties Trends</CardTitle>
           <CardDescription>Monthly Tasks and Bounties Statistics</CardDescription>
         </CardHeader>
-        <CardContent className="flex items-center justify-center h-75">
+        <CardContent className="flex h-75 items-center justify-center">
           <p className="text-sm text-muted-foreground">
             Invalid data provided for the chart.
           </p>
@@ -30,20 +43,19 @@ const TasksBountiesBarChart = ({ data }: TasksBountiesBarChartProps) => {
 
 
   const formattedData = data.map((item) => ({
-    month: typeof item.month === "string" ? format(new Date(item.month), "MMM yyyy") : format(item.month, "MMM yyyy"),
-
-    appointments: Number(item.count)
+    month: formatMonth(item.month),
+    tasks: Number(item.count)
   }))
 
 
-  if (!formattedData.length || formattedData.every(item => item.appointments === 0)) {
+  if (!formattedData.length || formattedData.every(item => item.tasks === 0)) {
     return (
       <Card className="col-span-4">
         <CardHeader>
           <CardTitle>Tasks and Bounties Trends</CardTitle>
           <CardDescription>Monthly Tasks and Bounties Statistics</CardDescription>
         </CardHeader>
-        <CardContent className="flex items-center justify-center h-75">
+        <CardContent className="flex h-75 items-center justify-center">
           <p className="text-sm text-muted-foreground">
             No tasks and bounties data available.
           </p>
@@ -59,21 +71,21 @@ const TasksBountiesBarChart = ({ data }: TasksBountiesBarChartProps) => {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
-          <BarChart data={formattedData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis tickLine={false} axisLine={false} dataKey="month" />
+          <BarChart data={formattedData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+            <CartesianGrid {...chartGridProps} />
+            <XAxis dataKey="month" {...chartAxisProps} />
             <YAxis
-              tickLine={false}
-              axisLine={false}
               allowDecimals={false}
+              {...chartAxisProps}
             />
-            <Tooltip content={DarkTooltip} />
-            <Legend />
+            <Tooltip content={DarkTooltip} cursor={{ fill: "var(--muted)", opacity: 0.35 }} />
+            <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
             <Bar
               dataKey="tasks"
-              fill="oklch(0.646 0.222 41.116)"
-              radius={[4, 4, 0, 0]}
-              maxBarSize={60}
+              name="Tasks & Bounties"
+              fill={chartColors.primary}
+              radius={[6, 6, 0, 0]}
+              maxBarSize={56}
             />
           </BarChart>
         </ResponsiveContainer>

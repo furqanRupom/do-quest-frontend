@@ -16,17 +16,20 @@ const PayoutsPage = async ({ searchParams }: PayoutsPageProps) => {
   const refresh = typeof params.refresh === "string" ? params.refresh : null;
 
   return (
-    <main className="pt-28 pb-20 px-6 max-w-7xl mx-auto w-full min-h-screen bg-background">
-      <div className="mb-12 relative z-10">
-        <h1 className="text-4xl font-black text-foreground text-center tracking-tight font-sans mb-2">
+    <main className="mx-auto min-h-screen w-full max-w-7xl px-5 pb-20 pt-28 sm:px-6">
+      <div className="mb-10 text-center">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
+          Finance
+        </p>
+        <h1 className="mb-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
           Payout Status
         </h1>
-        <p className="text-muted-foreground text-center">
+        <p className="text-sm text-muted-foreground">
           Manage your Stripe connection and payout status.
         </p>
       </div>
 
-      <div className="relative z-10 max-w-4xl mx-auto">
+      <div className="mx-auto max-w-4xl">
         <PayoutsActivated success={success} refresh={refresh} />
       </div>
     </main>

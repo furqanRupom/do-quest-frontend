@@ -8,8 +8,9 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts"
-import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
+import { chartAxisProps, chartColors, chartGridProps } from "./charts/chartTheme"
 
 interface Props {
   data: ITimeSeriesCount[]
@@ -25,16 +26,22 @@ const SubmissionsBarChart = ({ data }: Props) => {
     <Card>
       <CardHeader>
         <CardTitle>Submissions</CardTitle>
+        <CardDescription>Submission activity over the last 30 days</CardDescription>
       </CardHeader>
 
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={formatted}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis allowDecimals={false} />
-            <Tooltip content={DarkTooltip}/>
-            <Bar dataKey="submissions" fill="#6366f1" />
+          <BarChart data={formatted} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+            <CartesianGrid {...chartGridProps} />
+            <XAxis dataKey="date" {...chartAxisProps} />
+            <YAxis allowDecimals={false} {...chartAxisProps} />
+            <Tooltip content={DarkTooltip} cursor={{ fill: "var(--muted)", opacity: 0.35 }} />
+            <Bar
+              dataKey="submissions"
+              fill={chartColors.primary}
+              radius={[6, 6, 0, 0]}
+              maxBarSize={42}
+            />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

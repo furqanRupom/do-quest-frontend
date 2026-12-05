@@ -2,7 +2,6 @@ import { ITimeSeriesAmount } from "@/types/dashboard.types"
 import {
   ComposedChart,
   Bar,
-  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -10,8 +9,9 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts"
-import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
+import { chartAxisProps, chartColors, chartGridProps } from "./charts/chartTheme"
 
 interface Props {
   earningsData: ITimeSeriesAmount[] | null
@@ -43,18 +43,19 @@ const EarningsVsSpendingChart = ({ earningsData, spendingData }: Props) => {
     <Card>
       <CardHeader>
         <CardTitle>Earnings vs Spending</CardTitle>
+        <CardDescription>Compare incoming earnings with outgoing spend</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
-          <ComposedChart data={formatted}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis yAxisId="left" />
-            <YAxis yAxisId="right" orientation="right" />
-            <Tooltip content={DarkTooltip} />
-            <Legend />
-            <Bar yAxisId="left" dataKey="earnings" fill="#22c55e" name="Earnings" />
-            <Bar yAxisId="left" dataKey="spending" fill="#ef4444" name="Spending" />
+          <ComposedChart data={formatted} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+            <CartesianGrid {...chartGridProps} />
+            <XAxis dataKey="date" {...chartAxisProps} />
+            <YAxis yAxisId="left" {...chartAxisProps} />
+            <YAxis yAxisId="right" orientation="right" {...chartAxisProps} />
+            <Tooltip content={DarkTooltip} cursor={{ fill: "var(--muted)", opacity: 0.35 }} />
+            <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+            <Bar yAxisId="left" dataKey="earnings" fill={chartColors.primary} name="Earnings" radius={[6, 6, 0, 0]} maxBarSize={36} />
+            <Bar yAxisId="left" dataKey="spending" fill={chartColors.secondary} name="Spending" radius={[6, 6, 0, 0]} maxBarSize={36} />
           </ComposedChart>
         </ResponsiveContainer>
       </CardContent>

@@ -178,10 +178,10 @@ const DataTable = <TData,>({ data = [] as TData[], columns, actions, toolbarActi
   return (
     <div className="relative">
       {showLoadingOverlay && (
-        <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-10 flex items-center justify-center">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-            <span className="text-sm text-muted-foreground">Loading...</span>
+        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-background/40 backdrop-blur-sm">
+          <div className="glass-strong flex items-center gap-3 rounded-full px-4 py-2 shadow-lg">
+            <div className="size-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            <span className="text-sm text-muted-foreground">Loading…</span>
           </div>
         </div>
       )}
@@ -215,7 +215,7 @@ const DataTable = <TData,>({ data = [] as TData[], columns, actions, toolbarActi
         </div>
       )}
 
-      <div className="rounded-lg border">
+      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card/60 backdrop-blur-sm">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((hg) => (
@@ -271,9 +271,12 @@ const DataTable = <TData,>({ data = [] as TData[], columns, actions, toolbarActi
               <TableRow>
                 <TableCell
                   colSpan={tableColumns.length}
-                  className="h-24 text-center"
+                  className="h-28 text-center"
                 >
-                  {emptyMessage || "No data available."}
+                  <div className="flex flex-col items-center gap-1.5 text-muted-foreground">
+                    <span className="text-sm font-medium">{emptyMessage || "No data available."}</span>
+                    <span className="text-xs">Try adjusting your search or filters.</span>
+                  </div>
                 </TableCell>
               </TableRow>
             )}

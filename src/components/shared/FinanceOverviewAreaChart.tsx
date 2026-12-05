@@ -9,8 +9,9 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts"
-import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
+import { chartAxisProps, chartColors, chartGridProps } from "./charts/chartTheme"
 
 interface Props {
   earningsData: IFinanceOverviewResponse["earnings"] | null
@@ -42,29 +43,31 @@ const FinanceOverviewAreaChart = ({ earningsData, spendingData }: Props) => {
     <Card>
       <CardHeader>
         <CardTitle>Earnings vs Spending</CardTitle>
+        <CardDescription>Net financial flow across the selected period</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
-          <AreaChart data={formatted}>
+          <AreaChart data={formatted} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
             <defs>
               <linearGradient id="colorEarnings" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#22c55e" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="#22c55e" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.35} />
+                <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="colorSpending" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#ef4444" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--secondary)" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="var(--secondary)" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis />
+            <CartesianGrid {...chartGridProps} />
+            <XAxis dataKey="date" {...chartAxisProps} />
+            <YAxis {...chartAxisProps} />
             <Tooltip content={DarkTooltip} />
-            <Legend />
+            <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
             <Area
               type="monotone"
               dataKey="earnings"
-              stroke="#22c55e"
+              stroke={chartColors.primary}
+              strokeWidth={2}
               fillOpacity={1}
               fill="url(#colorEarnings)"
               name="Earnings"
@@ -72,7 +75,8 @@ const FinanceOverviewAreaChart = ({ earningsData, spendingData }: Props) => {
             <Area
               type="monotone"
               dataKey="spending"
-              stroke="#ef4444"
+              stroke={chartColors.secondary}
+              strokeWidth={2}
               fillOpacity={1}
               fill="url(#colorSpending)"
               name="Spending"

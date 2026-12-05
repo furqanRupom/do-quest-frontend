@@ -12,6 +12,7 @@ import { useServerManagedDataTable } from "@/hooks/useServerManagedDataTable";
 import { useServerManagedDataTableSearch } from "@/hooks/useServerManagedDataTableSearch";
 import { useSearchParams } from "next/navigation";
 import { walletTransactionColumns } from "./WalletTransactionsColumns";
+import PageHeader from "@/components/shared/PageHeader";
 
 interface WalletProps {
   queryString?: string;
@@ -81,44 +82,49 @@ export const Wallet = ({ queryString: initialQueryString = "", profile }: Wallet
   const isBusy = isTransactionsLoading || isTransactionsFetching || isRouteRefreshPending;
 
   return (
-    <main className="pt-20 pb-20 px-6 max-w-7xl mx-auto w-full min-h-screen bg-background">
-      <div className="mb-12">
-        <h1 className="text-3xl font-black text-foreground tracking-tight font-sans mb-2">Wallet</h1>
-        <p className="text-muted-foreground">
-          Manage your earnings, payouts, and financial history.
-        </p>
-      </div>
-      
-      <div className="space-y-8">
-        {/* Stats + Payouts Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8">
-            <WalletStats wallet={wallet} isLoading={isWalletLoading} />
+    <main className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-20 sm:px-6">
+      {/* Ambient glow */}
+      <div
+        className="pointer-events-none absolute left-1/4 top-0 -z-10 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-primary/8 blur-[150px]"
+        aria-hidden="true"
+      />
 
-        <DataTable 
-          data={transactions}
-          columns={walletTransactionColumns}
-          isLoading={isBusy}
-          emptyMessage="No transactions found."
-          sorting={undefined} 
-          pagination={{
-            state: optimisticPaginationState,
-            onPaginationChange: handlePaginationChange,
-          }}
-          search={{
-            initialValue: searchTermFromUrl,
-            placeholder: "Search transactions...",
-            debounceMs: 700,
-            onDebouncedChange: handleDebouncedSearchChange,
-          }}
-        />
+      <PageHeader
+        eyebrow="Finance"
+        title="Wallet"
+        description="Manage your earnings, payouts, and financial history in one place."
+      />
+
+      <div className="space-y-8">
+        {/* Stats */}
+        <WalletStats wallet={wallet} isLoading={isWalletLoading} />
+
+        {/* Transactions + Payouts */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <DataTable
+              data={transactions}
+              columns={walletTransactionColumns}
+              isLoading={isBusy}
+              emptyMessage="No transactions found."
+              sorting={undefined}
+              pagination={{
+                state: optimisticPaginationState,
+                onPaginationChange: handlePaginationChange,
+              }}
+              search={{
+                initialValue: searchTermFromUrl,
+                placeholder: "Search transactions...",
+                debounceMs: 700,
+                onDebouncedChange: handleDebouncedSearchChange,
+              }}
+            />
           </div>
-          
+
           <div className="lg:col-span-4">
             <WalletPayouts profile={profile} isLoading={isWalletLoading} />
           </div>
         </div>
-
       </div>
     </main>
   );

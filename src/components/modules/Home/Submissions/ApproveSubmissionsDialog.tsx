@@ -35,7 +35,6 @@ export default function ApproveSubmissionDialog({
   const { mutateAsync, isPending } = useMutation({
     mutationFn: async ({ submissionId, bountyId }: { submissionId: string; bountyId: string }) => {
       const res = await approvedBountySubmissionAction(bountyId, submissionId)
-     console.log("IN APPROVED MODAL",res)     
       if (!res.success) {
         return { success: false }
       }
@@ -78,11 +77,11 @@ export default function ApproveSubmissionDialog({
           <AlertDialogTitle>Approve Submission</AlertDialogTitle>
           
           <AlertDialogDescription asChild>
-            <div >
+            <div>
               Are you sure you want to approve this submission and process the payment?
-              <div className="mt-6 p-3  rounded bg-muted text-sm">
-                <p><span className="font-medium">Task:</span> {typeof submission.task === "string" ? submission.task : submission.task?.title}</p>
-                <p><span className="font-medium">User:</span> {typeof submission.user === "string" ? submission.user : submission.user?.username}</p>
+              <div className="mt-6 space-y-1 rounded-lg border border-border/70 bg-muted/40 p-3 text-sm">
+                <p><span className="font-medium text-foreground">Task:</span> {typeof submission.task === "string" ? submission.task : submission.task?.title}</p>
+                <p><span className="font-medium text-foreground">User:</span> {typeof submission.user === "string" ? submission.user : submission.user?.username}</p>
               </div>
             </div>
           </AlertDialogDescription>

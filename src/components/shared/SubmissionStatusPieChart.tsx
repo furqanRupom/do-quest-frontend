@@ -7,7 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts"
-import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
 
 interface Props {
@@ -16,11 +16,11 @@ interface Props {
 
 const SubmissionStatusPieChart = ({ data }: Props) => {
   const COLORS: Record<string, string> = {
-    PENDING: "#f59e0b",
-    APPROVED: "#10b981",
-    REJECTED: "#ef4444",
-    REVISION_REQUESTED: "#3b82f6",
-    EXPIRED: "#6b7280",
+    PENDING: "var(--secondary)",
+    APPROVED: "var(--primary)",
+    REJECTED: "var(--destructive)",
+    REVISION_REQUESTED: "color-mix(in oklab, var(--primary) 60%, var(--secondary))",
+    EXPIRED: "var(--muted-foreground)",
   }
 
   const formatted = data?.map((item) => ({
@@ -29,13 +29,14 @@ const SubmissionStatusPieChart = ({ data }: Props) => {
   })) || []
 
   const getColor = (name: string) => {
-    return COLORS[name] || "#6366f1"
+    return COLORS[name] || "var(--primary)"
   }
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Submission Status Distribution</CardTitle>
+        <CardDescription>Breakdown of submissions by current status</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
@@ -47,7 +48,11 @@ const SubmissionStatusPieChart = ({ data }: Props) => {
               labelLine={false}
               label={({ name, value }) => `${name}: ${value}`}
               outerRadius={100}
-              fill="#8884d8"
+              innerRadius={54}
+              paddingAngle={2}
+              stroke="var(--card)"
+              strokeWidth={2}
+              fill="var(--primary)"
               dataKey="value"
             >
               {formatted.map((entry, index) => (
@@ -55,7 +60,7 @@ const SubmissionStatusPieChart = ({ data }: Props) => {
               ))}
             </Pie>
             <Tooltip content={DarkTooltip} />
-            <Legend />
+            <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
           </PieChart>
         </ResponsiveContainer>
       </CardContent>

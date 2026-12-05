@@ -160,7 +160,7 @@ const DataCardFilters = ({ filters, values, onFilterChange, onClearAll, isLoadin
             return (
               <div key={filter.id} className="flex flex-wrap items-center gap-3 w-full">
                 {filter.label && (
-                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-widest">{filter.label}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{filter.label}</span>
                 )}
                 {filter.options.map((option) => {
                   const isAllOption = option.value === "ALL";
@@ -173,9 +173,11 @@ const DataCardFilters = ({ filters, values, onFilterChange, onClearAll, isLoadin
                       variant="outline"
                       size="sm"
                       className={cn(
-                        "h-8 text-xs px-5 font-bold uppercase tracking-widest transition-all border",
-                        isActive && "bg-primary/10 text-primary border-primary shadow-[0_0_10px_rgba(0,245,255,0.2)] hover:bg-primary/20",
-                        !isActive && "text-muted-foreground bg-transparent border-border/60 hover:border-primary hover:text-primary"
+                        "h-8 rounded-full border px-4 text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-200",
+                        isActive &&
+                          "border-primary/40 bg-primary/10 text-primary hover:bg-primary/15",
+                        !isActive &&
+                          "border-border/70 bg-card/40 text-muted-foreground hover:border-primary/40 hover:text-primary"
                       )}
                       disabled={isLoading}
                       onClick={() => onFilterChange(filter.id, isAllOption ? undefined : (isActive ? undefined : option.value))}
@@ -198,8 +200,8 @@ const DataCardFilters = ({ filters, values, onFilterChange, onClearAll, isLoadin
                 <Button
                   variant="outline"
                   className={cn(
-                    "h-9 gap-1.5 text-xs font-medium rounded-lg border-border/60 bg-card/40 backdrop-blur-xl",
-                    activeCount > 0 && "border-primary/50 text-primary bg-primary/5"
+                    "h-9 gap-1.5 rounded-full border-border/70 bg-card/40 text-xs font-medium backdrop-blur-xl",
+                    activeCount > 0 && "border-primary/40 bg-primary/8 text-primary"
                   )}
                   disabled={isLoading}
                 >
@@ -210,7 +212,7 @@ const DataCardFilters = ({ filters, values, onFilterChange, onClearAll, isLoadin
                   )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent align="start" className="w-72 p-3 bg-card/95 backdrop-blur-xl border-border/50 shadow-xl">
+              <PopoverContent align="start" className="w-72 p-3">
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="text-sm font-semibold">{filter.label}</h3>
                 </div>
@@ -226,7 +228,7 @@ const DataCardFilters = ({ filters, values, onFilterChange, onClearAll, isLoadin
       {activeBadges.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           {activeBadges.map((badge) => (
-            <span key={badge.key} className="inline-flex items-center gap-1 bg-primary/10 text-primary text-xs px-2.5 py-1 font-medium border border-primary/30">
+            <span key={badge.key} className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/8 px-2.5 py-1 text-xs font-medium text-primary">
               {badge.label}
               <button type="button" onClick={badge.onRemove} disabled={isLoading} className="ml-0.5 rounded-full p-0.5 hover:bg-primary/20 transition-colors disabled:pointer-events-none" aria-label={`Remove ${badge.label}`}>
                 <X className="h-3 w-3" />

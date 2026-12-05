@@ -25,7 +25,7 @@ const Offer: React.FunctionComponent = () => {
     }
 
     return (
-        <div className='bg-emerald-500 text-secondary text-center p-3 flex items-center justify-between'>
+        <div className='flex items-center justify-between bg-primary p-3 text-center text-primary-foreground'>
             <div className='flex-1 flex items-center justify-center gap-2'>
                 <Gift className="h-5 w-5" />
                 <span className="font-medium">
@@ -36,7 +36,7 @@ const Offer: React.FunctionComponent = () => {
             <Button
                 size="icon"
                 variant="ghost"
-                className="text-secondary hover:bg-emerald-400/20 shrink-0"
+                className="shrink-0 text-primary-foreground hover:bg-primary-foreground/20"
                 onClick={handleClose}
             >
                 <X className="h-4 w-4" />

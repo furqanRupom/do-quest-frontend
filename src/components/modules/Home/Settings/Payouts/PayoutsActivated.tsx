@@ -44,7 +44,7 @@ export function PayoutsActivated({ success, refresh }: PayoutsActivatedProps) {
         <Card className="relative overflow-hidden bg-card border-border backdrop-blur-xl">
           <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
           <CardContent className="p-8 flex flex-col items-center text-center space-y-6 py-10">
-            <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center border border-primary/30 shadow-[0_0_15px_rgba(var(--primary),0.2)]">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border border-primary/30 bg-primary/10 shadow-[0_0_28px_-6px_color-mix(in_oklab,var(--primary)_45%,transparent)]">
               <CheckCircle className="text-primary w-12 h-12" />
             </div>
             <div className="space-y-3">

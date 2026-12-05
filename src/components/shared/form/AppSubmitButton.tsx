@@ -27,7 +27,7 @@ const AppSubmitButton = ({
     <Button 
         type='submit'
         disabled={isDisabled} 
-        className={cn(" cursor-pointer p-5", className)}
+        className={cn("h-11 cursor-pointer px-5 font-semibold", className)}
     >
       {isPending ? (
         <>

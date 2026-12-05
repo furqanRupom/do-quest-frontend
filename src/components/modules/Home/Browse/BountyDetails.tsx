@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -45,19 +46,17 @@ function getTagIcon(key: string): LucideIcon {
 /* ================================================================
    Utility Functions
    ================================================================ */
-function getTimeRemaining(deadline: string): string {
-  const diff = new Date(deadline).getTime() - Date.now();
+function getTimeRemaining(deadline: string, now: number | null): string {
+  // Until the component has mounted there is no reliable client clock, so
+  // avoid calling Date.now() during render (would mismatch the SSR output).
+  if (now === null) return "—";
+  const diff = new Date(deadline).getTime() - now;
   if (diff <= 0) return "Expired";
   const days = Math.floor(diff / 86_400_000);
   const hours = Math.floor((diff % 86_400_000) / 3_600_000);
   if (days > 0) return `${days}d ${hours}h`;
   if (hours > 0) return `${hours}h`;
   return "< 1h";
-}
-
-function formatViews(count?: number): string {
-  if (!count) return "0";
-  return count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count);
 }
 
 /* ================================================================
@@ -75,64 +74,80 @@ export default function BountyDetails({
   bounty,
   backHref = "/browse",
 }: BountyDetailsProps) {
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNow(Date.now());
+  }, []);
+
   const isOpen = bounty.status === "PENDING" || bounty.status === "ACTIVE";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground ">
-      <main className="mx-auto w-full max-w-7xl flex-grow px-6 pb-20 pt-20">
+    <div className="relative flex min-h-screen flex-col bg-background text-foreground">
+      <div
+        className="pointer-events-none absolute left-1/3 top-0 h-[420px] w-[640px] -translate-x-1/2 rounded-full bg-primary/8 blur-[150px]"
+        aria-hidden="true"
+      />
+
+      <main className="relative mx-auto w-full max-w-7xl flex-grow px-5 pb-20 pt-10 sm:px-6 md:pt-14">
         {/* Back */}
         <Link
-          href="/browse"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+          href={backHref}
+          className="mb-8 inline-flex items-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Bounties
         </Link>
 
         {/* ── Hero ── */}
-        <div className="mb-12">
-          <div className="mb-4 flex items-center gap-2">
+        <div className="mb-10">
+          <div className="mb-4 flex flex-wrap items-center gap-2.5">
             {isOpen && (
               <Badge
                 variant="outline"
-                className="border-primary/30 bg-primary/10 px-3 py-1 font-['Space_Grotesk'] text-[11px] font-semibold uppercase tracking-widest text-primary"
+                className="gap-1.5 border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-primary"
               >
+                <span className="size-1.5 animate-pulse rounded-full bg-primary" />
                 Active Bounty
               </Badge>
             )}
-            <span className="text-muted-foreground/50">•</span>
-            <span className="font-['Space_Grotesk'] text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <span className="text-muted-foreground/40">•</span>
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
               {bounty.categories?.[0] || "Protocol Infrastructure"}
             </span>
           </div>
 
-          <h1 className="font-['Space_Grotesk'] mb-6 max-w-4xl text-2xl font-bold leading-[1.1] tracking-tight md:text-3xl lg:text-5xl">
+          <h1 className="mb-7 max-w-4xl text-3xl font-bold leading-[1.1] tracking-tight md:text-4xl lg:text-5xl">
             {bounty.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-8">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <div className="flex items-center gap-3">
-              <DollarSign className="h-6 w-6 text-primary" />
+              <span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
+                <DollarSign className="h-5 w-5" />
+              </span>
               <div>
-                <p className="font-['Space_Grotesk'] text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Reward Pool
                 </p>
-                <p className="font-['Space_Grotesk'] text-2xl font-semibold">
-                  {bounty.budget.toLocaleString()} $
+                <p className="text-xl font-semibold tracking-tight sm:text-2xl">
+                  ${bounty.budget.toLocaleString("en-US")}
                 </p>
               </div>
             </div>
 
-            <div className="h-10 w-px bg-border" />
+            <div className="hidden h-10 w-px bg-border sm:block" />
 
             <div className="flex items-center gap-3">
-              <Clock className="h-6 w-6 text-destructive" />
+              <span className="flex size-11 items-center justify-center rounded-xl border border-secondary/20 bg-secondary/10 text-secondary">
+                <Clock className="h-5 w-5" />
+              </span>
               <div>
-                <p className="font-['Space_Grotesk'] text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Time Remaining
                 </p>
-                <p className="font-['Space_Grotesk'] text-2xl font-semibold">
-                  {getTimeRemaining(bounty.deadline)}
+                <p className="text-xl font-semibold tracking-tight sm:text-2xl">
+                  {getTimeRemaining(bounty.deadline, now)}
                 </p>
               </div>
             </div>
@@ -142,13 +157,15 @@ export default function BountyDetails({
         {/* ── Grid ── */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* ── Left Column ── */}
-          <div className="space-y-8 lg:col-span-8">
+          <div className="space-y-6 lg:col-span-8">
             {/* Overview */}
-            <Card className="relative overflow-hidden border shadow-sm backdrop-blur-md bg-card/80">
-              <div className="absolute left-0 top-0 h-full w-1 bg-primary" />
+            <Card className="relative overflow-hidden border-border/70 bg-card/70 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-secondary" />
               <CardHeader>
-                <CardTitle className="font-['Space_Grotesk'] flex items-center gap-3 text-2xl font-semibold">
-                  <FileText className="h-7 w-7 text-primary" />
+                <CardTitle className="flex items-center gap-3 text-xl font-semibold">
+                  <span className="flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                    <FileText className="h-4 w-4" />
+                  </span>
                   Overview
                 </CardTitle>
               </CardHeader>
@@ -161,10 +178,12 @@ export default function BountyDetails({
 
             {/* Success Requirements */}
             {bounty.successRequirements?.length > 0 && (
-              <Card className="border shadow-sm backdrop-blur-md bg-card/80">
+              <Card className="border-border/70 bg-card/70 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="font-['Space_Grotesk'] flex items-center gap-3 text-2xl font-semibold">
-                    <ListChecks className="h-7 w-7 text-primary" />
+                  <CardTitle className="flex items-center gap-3 text-xl font-semibold">
+                    <span className="flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                      <ListChecks className="h-4 w-4" />
+                    </span>
                     Success Requirements
                   </CardTitle>
                 </CardHeader>
@@ -172,7 +191,9 @@ export default function BountyDetails({
                   <ul className="space-y-4">
                     {bounty.successRequirements.map((req, idx) => (
                       <li key={idx} className="flex items-start gap-4">
-                        <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                        </span>
                         <p className="text-[15px] leading-relaxed text-muted-foreground">
                           {req}
                         </p>
@@ -185,10 +206,12 @@ export default function BountyDetails({
 
             {/* Attachments */}
             {bounty.attachments && (
-              <Card className="border shadow-sm backdrop-blur-md bg-card/80">
+              <Card className="border-border/70 bg-card/70 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="font-['Space_Grotesk'] flex items-center gap-3 text-2xl font-semibold">
-                    <Upload className="h-7 w-7 text-primary" />
+                  <CardTitle className="flex items-center gap-3 text-xl font-semibold">
+                    <span className="flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                      <Upload className="h-4 w-4" />
+                    </span>
                     Attachments
                   </CardTitle>
                 </CardHeader>
@@ -197,7 +220,7 @@ export default function BountyDetails({
                     href={bounty.attachments}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-primary transition-colors hover:text-primary/80 hover:underline"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/5"
                   >
                     <FileText className="h-4 w-4" />
                     View Attachment
@@ -209,10 +232,10 @@ export default function BountyDetails({
 
           {/* ── Right Column / Sidebar ── */}
           <aside className="lg:col-span-4">
-            <Card className="sticky top-32 border border-primary/20 shadow-sm backdrop-blur-xl bg-card/90">
-              <CardContent className="space-y-8 p-8">
-                {/* Status & Payment Status */}
-                <div className="flex items-center justify-between border-b pb-6">
+            <Card className="sticky top-24 border-border/70 bg-card/80 backdrop-blur-xl">
+              <CardContent className="space-y-7 p-6 sm:p-7">
+                {/* Status */}
+                <div className="flex items-center justify-between border-b border-border/60 pb-5">
                   <div>
                     <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                       Status
@@ -222,9 +245,12 @@ export default function BountyDetails({
                         className={`h-2 w-2 rounded-full ${isOpen ? "animate-pulse bg-primary" : "bg-muted-foreground"
                           }`}
                       />
-                      <span className="font-bold">{isOpen ? "Open" : bounty.status}</span>
+                      <span className="font-semibold">{isOpen ? "Open" : bounty.status}</span>
                     </div>
                   </div>
+                  <Badge variant="secondary" className="uppercase tracking-wide">
+                    {bounty.paymentFlowStatus}
+                  </Badge>
                 </div>
 
                 {/* Skills / Tags */}
@@ -237,7 +263,7 @@ export default function BountyDetails({
                       {bounty.tags.map((tag, i) => {
                         const Icon = getTagIcon(tag);
                         return (
-                          <Badge key={i} variant="outline" className="gap-1.5 border-primary/30 bg-primary/5 text-primary">
+                          <Badge key={i} variant="outline" className="gap-1.5 border-primary/25 bg-primary/5 text-primary">
                             <Icon className="h-3 w-3" />
                             {tag}
                           </Badge>
@@ -250,7 +276,7 @@ export default function BountyDetails({
                 {/* Categories */}
                 {bounty.categories?.length > 0 && (
                   <div>
-                    <p className="mb-3 font-['Space_Grotesk'] text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
                       Categories
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -264,17 +290,17 @@ export default function BountyDetails({
                 )}
 
                 {/* Stats */}
-                <div className="space-y-4 rounded-md border bg-muted/50 p-4">
-                  <div className="flex justify-between">
+                <div className="space-y-3.5 rounded-xl border border-border/60 bg-muted/30 p-4">
+                  <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Max Submissions</span>
-                    <span className="font-bold">{bounty.maxSubmissions}</span>
+                    <span className="font-semibold">{bounty.maxSubmissions}</span>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">Payment Flow</span>
-                    <span className="font-bold text-secondary">{bounty.paymentFlowStatus}</span>
+                    <span className="font-semibold text-secondary">{bounty.paymentFlowStatus}</span>
                   </div>
                   {bounty.user && (
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between pt-1">
                       <span className="text-sm text-muted-foreground">Quest Master</span>
                       <div className="flex items-center gap-2">
                         <Avatar className="h-6 w-6">
@@ -283,41 +309,26 @@ export default function BountyDetails({
                             {bounty.user.name.slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="font-bold text-primary">{bounty.user.name}</span>
+                        <span className="font-semibold text-primary">{bounty.user.name}</span>
                       </div>
                     </div>
                   )}
                 </div>
-                {
-                  isOpen ?
 
-                    <Link href={`/submissions/${bounty._id}`}>
-
-                      {/* Submit Button */}
-                      <Button
-                        disabled={!isOpen}
-                        className="h-14 w-full cursor-pointer bg-primary text-lg font-black uppercase tracking-tighter text-primary-foreground shadow-[0_0_15px_hsl(var(--primary)/0.3)] transition-all hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)] active:scale-[0.98] disabled:opacity-70"
-                      >
-                        Submit Bounty
-                      </Button>
-                    </Link>
-
-                    :
-                    <Button
-                      disabled={!isOpen}
-                      className="h-14 w-full cursor-pointer bg-primary text-lg font-black uppercase tracking-tighter text-primary-foreground shadow-[0_0_15px_hsl(var(--primary)/0.3)] transition-all hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)] active:scale-[0.98] disabled:opacity-70"
-                    >
-                      Bounty Closed
-                    </Button>
-
-                }
-
+                {isOpen ? (
+                  <Button asChild className="h-12 w-full text-base font-semibold">
+                    <Link href={`/submissions/${bounty._id}`}>Submit Bounty</Link>
+                  </Button>
+                ) : (
+                  <Button disabled className="h-12 w-full text-base font-semibold">
+                    Bounty Closed
+                  </Button>
+                )}
               </CardContent>
             </Card>
           </aside>
         </div>
       </main>
-
     </div>
   );
 }

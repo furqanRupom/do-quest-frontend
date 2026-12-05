@@ -1,6 +1,7 @@
 import BountySubmissionsTable from "@/components/modules/Home/Submissions/BountySubmissionsTable"
 import { getBountySubmissions } from "@/services/submission.service"
 import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query"
+import PageHeader from "@/components/shared/PageHeader"
 
 interface bountySubmissionProps {
   params: Promise<{ id: string }>,
@@ -43,18 +44,13 @@ const bountySubmissionsPage = async ({ params, searchParams }: bountySubmissionP
  */
   return  <HydrationBoundary state={dehydrate(queryClient)}>
 
-    <section className="max-w-7xl mx-auto min-h-screen py-20 ">
-
-      
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">
-          View Bounties Submissions
-        </h1>
-        <p className="text-muted-foreground mt-2 text-sm">
-          Manage and track all the submitted bounties have submitted from your tasks, including their status, submissions, and deadlines.
-        </p>
-      </div>
-    <BountySubmissionsTable bountyId={id} queryString={queryString} />
+    <section className="mx-auto min-h-screen w-full max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+      <PageHeader
+        eyebrow="Workspace"
+        title="Bounty Submissions"
+        description="Review, approve, and track every submission made to this bounty."
+      />
+      <BountySubmissionsTable bountyId={id} queryString={queryString} />
     </section>
   </HydrationBoundary>
 }

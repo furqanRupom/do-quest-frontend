@@ -25,6 +25,7 @@ type AppFieldProps = {
   labelClassName?: string;
   disabled?: boolean;
   rows?: number; // <-- ADDED
+  autoComplete?: string;
 };
 
 const AppField = ({
@@ -39,6 +40,7 @@ const AppField = ({
   labelClassName,
   disabled = false,
   rows = 4, // <-- ADDED with a default fallback
+  autoComplete,
 }: AppFieldProps) => {
   const firstError =
     field.state.meta.isTouched && field.state.meta.errors.length > 0
@@ -78,6 +80,7 @@ const AppField = ({
             onChange={(e) => field.handleChange(e.target.value)}
             disabled={disabled}
             rows={rows}
+            autoComplete={autoComplete}
             aria-invalid={hasError}
             aria-describedby={hasError ? `${field.name}-error` : undefined}
             className={cn(
@@ -96,6 +99,7 @@ const AppField = ({
             onBlur={field.handleBlur}
             onChange={(e) => field.handleChange(e.target.value)}
             disabled={disabled}
+            autoComplete={autoComplete}
             aria-invalid={hasError}
             aria-describedby={hasError ? `${field.name}-error` : undefined}
             className={cn(

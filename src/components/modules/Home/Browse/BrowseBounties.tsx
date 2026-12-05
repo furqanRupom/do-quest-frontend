@@ -10,6 +10,7 @@ import { PaginationMeta } from "@/types/api.types";
 import DataCard from "@/components/shared/card/DataCard";
 import BountyCard from "./BountyCard";
 import EmptyState from "./EmptyState";
+import Reveal from "@/components/animations/Reveal";
 import {
   DataTableFilterConfig,
   DataTableFilterValues,
@@ -99,21 +100,32 @@ const BrowseBounties = ({ initialQueryString }: { initialQueryString: string }) 
   const isBusy = isLoading || isFetching || isRouteRefreshPending;
 
   return (
-    <main className="min-h-screen bg-background relative">
+    <main className="relative min-h-screen bg-background">
       {/* Background Glow Effects */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[radial-gradient(circle_at_center,oklch(var(--primary)/0.15),transparent_70%)] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,oklch(var(--secondary)/0.1),transparent_70%)] pointer-events-none" />
+      <div className="pointer-events-none absolute left-1/4 top-0 h-[420px] w-[600px] rounded-full bg-primary/8 blur-[130px]" />
+      <div className="pointer-events-none absolute right-1/4 top-1/3 h-[480px] w-[500px] rounded-full bg-secondary/8 blur-[140px]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 md:py-20">
         {/* Hero Section */}
-        <section className="mb-12">
-          <h1 className="text-3xl font-black text-foreground tracking-tighter mb-4">
-            Marketplace
+        <Reveal className="mb-12" stagger={0.1}>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
+              Marketplace
+            </p>
+            {meta && (
+              <span className="rounded-full border border-border/70 bg-card/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                {meta.total} open quests
+              </span>
+            )}
+          </div>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            Find your next <span className="text-gradient">quest</span>
           </h1>
-          <p className="text-muted-foreground max-w-2xl">
-            Forge your path in the digital frontier. Solve high-stakes challenges and earn merit-based rewards in the global economy.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Forge your path in the digital frontier. Solve high-stakes challenges
+            and earn merit-based rewards in the global economy.
           </p>
-        </section>
+        </Reveal>
 
         {/* Data Grid Section */}
         <DataCard
@@ -121,7 +133,7 @@ const BrowseBounties = ({ initialQueryString }: { initialQueryString: string }) 
           renderCard={(task) => <BountyCard task={task} />}
           emptyContent={<EmptyState />}
           isLoading={isBusy}
-          gridClassName="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          gridClassName="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           search={{
             initialValue: searchTermFromUrl,
             placeholder: "Search for quests, technologies, or rewards...",

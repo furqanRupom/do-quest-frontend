@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { retriveAllMyBounties } from "@/services/bounty.service"
 import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query"
 import MyBountiesTable from "@/components/modules/Home/MyBounties/MyBountiesTable";
+import PageHeader from "@/components/shared/PageHeader";
 
 export const metadata: Metadata = {
   title: "My Bounties - Do.Quest",
@@ -48,17 +49,14 @@ const myBountiesPage = async ({
   return (
 
  <HydrationBoundary state={dehydrate(queryClient)}>
-    <section className="max-w-7xl mx-auto py-20 min-h-screen">
+    <section className="mx-auto min-h-screen w-full max-w-7xl px-5 py-14 sm:px-6 md:py-20">
       
       {/* Header Section */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">
-          My Bounties
-        </h1>
-        <p className="text-muted-foreground mt-2 text-sm">
-          Manage and track all the bounties you’ve created, including their status, submissions, and deadlines.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Workspace"
+        title="My Bounties"
+        description="Manage and track all the bounties you’ve created, including their status, submissions, and deadlines."
+      />
 
       {/* Table */}
       <MyBountiesTable initialQueryString={queryString} />

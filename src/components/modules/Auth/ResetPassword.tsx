@@ -105,7 +105,7 @@ const ResetPasswordForm = ({ redirectPath, token }: ResetPasswordProps) => {
                     selector={(s) => [s.canSubmit, s.isSubmitting] as const}
                 >
                     {([canSubmit, isSubmitting]) => (
-                        <AppSubmitButton className="cursor-pointer" isPending={isSubmitting || isPending} pendingLabel="Pasword reseting...." disabled={!canSubmit}>
+                        <AppSubmitButton className="w-full cursor-pointer" isPending={isSubmitting || isPending} pendingLabel="Resetting password…" disabled={!canSubmit}>
                             Reset Password
                         </AppSubmitButton>
                     )}

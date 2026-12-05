@@ -42,69 +42,63 @@ export function WalletPayouts({ profile, isLoading = false }: WalletPayoutsProps
   const isPayoutsEnabled = profile?.payoutsEnabled === true;
 
   return (
-    <div className="mb-8">   {/* Reduced margin */}
-      <Card className="bg-card border-border backdrop-blur-xl h-full">
-        <CardContent className="p-2">   {/* Reduced from p-8 */}
-          <div className="flex items-start gap-4 mb-5">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
-              <Landmark size={22} className="text-primary" />   {/* Smaller icon */}
-            </div>
-
-            <div className="flex-1">
-              <h2 className="text-xl font-bold text-foreground tracking-tight">   {/* Smaller heading */}
-                Payouts
-              </h2>
-              <p className="text-muted-foreground text-sm mt-1">
-                {isPayoutsEnabled
-                  ? "Your Stripe account is connected and ready."
-                  : "Connect your bank account via Stripe"}
-              </p>
-            </div>
+    <Card className="h-full overflow-hidden border-border/70 bg-card/70 backdrop-blur-sm">
+      <CardContent className="p-6">
+        <div className="mb-5 flex items-start gap-4">
+          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+            <Landmark size={20} />
           </div>
 
-          {isPayoutsEnabled ? (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-border">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-500">
-                <ShieldCheck size={18} />
-                <span className="font-semibold">Payouts Active</span>
-              </div>
+          <div className="flex-1">
+            <h2 className="text-lg font-semibold tracking-tight">Payouts</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {isPayoutsEnabled
+                ? "Your Stripe account is connected and ready."
+                : "Connect your bank account via Stripe"}
+            </p>
+          </div>
+        </div>
 
-              <Button 
-                size="default" 
-                className="font-bold shadow-lg cursor-pointer shadow-primary/20 flex items-center gap-2"
-                onClick={handleStripeDashboard}
-                disabled={stripeIsPending}
-              >
-                {stripeIsPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ExternalLink size={16} />}
-                Stripe Dashboard
-              </Button>
+        {isPayoutsEnabled ? (
+          <div className="space-y-4 border-t border-border/60 pt-5">
+            <div className="flex items-center gap-2 text-primary">
+              <ShieldCheck size={18} />
+              <span className="text-sm font-semibold">Payouts Active</span>
             </div>
-          ) : (
-            <div className="space-y-4">
-              <Alert className="bg-primary/10 border border-primary/30 text-primary">
-                <Info size={14} className="text-primary" />
-                <AlertDescription className="font-semibold text-sm">
-                  Stripe Setup Required
-                </AlertDescription>
-              </Alert>
 
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Complete a quick setup to receive bounty payouts directly to your bank.
-              </p>
+            <Button
+              className="flex w-full cursor-pointer items-center gap-2 font-semibold"
+              onClick={handleStripeDashboard}
+              disabled={stripeIsPending}
+            >
+              {stripeIsPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ExternalLink size={16} />}
+              Stripe Dashboard
+            </Button>
+          </div>
+        ) : (
+          <div className="space-y-4 border-t border-border/60 pt-5">
+            <Alert className="border-primary/25 bg-primary/8 text-primary">
+              <Info size={14} className="text-primary" />
+              <AlertDescription className="text-sm font-semibold">
+                Stripe Setup Required
+              </AlertDescription>
+            </Alert>
 
-              <Button 
-                size="default"
-                className="font-bold cursor-pointer shadow-lg shadow-primary/20 w-full sm:w-auto flex items-center gap-2"
-                onClick={handleSetup}
-                disabled={isPending}
-              >
-                {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ExternalLink size={16} />}
-                Complete Stripe Setup
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Complete a quick setup to receive bounty payouts directly to your bank.
+            </p>
+
+            <Button
+              className="flex w-full cursor-pointer items-center gap-2 font-semibold"
+              onClick={handleSetup}
+              disabled={isPending}
+            >
+              {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ExternalLink size={16} />}
+              Complete Stripe Setup
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }

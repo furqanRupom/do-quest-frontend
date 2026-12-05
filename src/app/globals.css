@@ -153,7 +153,309 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv01", "ss01";
+  }
+
+  /* Ambient tonal mesh — built only from the existing brand hues */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(55rem 38rem at 8% -12%,
+        color-mix(in oklab, var(--primary) 9%, transparent),
+        transparent 62%),
+      radial-gradient(48rem 34rem at 102% -6%,
+        color-mix(in oklab, var(--secondary) 8%, transparent),
+        transparent 58%),
+      radial-gradient(42rem 30rem at 50% 118%,
+        color-mix(in oklab, var(--primary) 5%, transparent),
+        transparent 62%);
+    opacity: 0.85;
+  }
+
+  .dark body::before {
+    opacity: 1;
+    background:
+      radial-gradient(55rem 38rem at 8% -12%,
+        color-mix(in oklab, var(--primary) 12%, transparent),
+        transparent 62%),
+      radial-gradient(48rem 34rem at 102% -6%,
+        color-mix(in oklab, var(--secondary) 12%, transparent),
+        transparent 58%),
+      radial-gradient(42rem 30rem at 50% 118%,
+        color-mix(in oklab, var(--primary) 7%, transparent),
+        transparent 62%);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 32%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--primary) 70%, transparent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [data-slot="select-trigger"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Refined, low-contrast scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--border) 80%, transparent) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+    background-color: color-mix(in oklab, var(--border) 90%, transparent);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.4;
+  }
+}
+
+/* =========================
+   PREMIUM UTILITIES
+   (composed only from existing color tokens)
+========================= */
+@layer utilities {
+  .glass {
+    background-color: color-mix(in oklab, var(--card) 68%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .glass-strong {
+    background-color: color-mix(in oklab, var(--card) 86%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+
+  .glass-subtle {
+    background-color: color-mix(in oklab, var(--card) 45%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .surface-raised {
+    background:
+      linear-gradient(180deg,
+        color-mix(in oklab, var(--card) 96%, white 4%),
+        var(--card));
+    border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, white 6%, transparent) inset,
+      0 18px 50px -30px color-mix(in oklab, var(--foreground) 45%, transparent);
+  }
+
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 26%, transparent),
+      0 24px 70px -36px color-mix(in oklab, var(--primary) 48%, transparent);
+  }
+
+  .ring-glow-secondary {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--secondary) 24%, transparent),
+      0 24px 70px -36px color-mix(in oklab, var(--secondary) 46%, transparent);
+  }
+
+  .text-gradient {
+    background: linear-gradient(115deg,
+      var(--primary) 0%,
+      color-mix(in oklab, var(--primary) 55%, var(--secondary)) 55%,
+      var(--secondary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-subtle {
+    background: linear-gradient(180deg,
+      var(--foreground) 30%,
+      color-mix(in oklab, var(--foreground) 62%, var(--primary)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .dot-bg {
+    background-image: radial-gradient(color-mix(in oklab, var(--primary) 30%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .hover-lift {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms ease,
+      background-color 320ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .hairline {
+    border-color: color-mix(in oklab, var(--border) 80%, transparent);
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:border-ring;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =========================
+   MOTION KEYFRAMES
+========================= */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-16px) translateX(8px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3.4s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--muted) 60%, transparent) 25%,
+    color-mix(in oklab, var(--muted) 100%, transparent) 50%,
+    color-mix(in oklab, var(--muted) 60%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* =========================
+   LENIS SMOOTH SCROLL
+========================= */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
   }
 }

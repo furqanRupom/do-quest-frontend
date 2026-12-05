@@ -9,8 +9,9 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts"
-import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
+import { chartAxisProps, chartColors, chartGridProps } from "./charts/chartTheme"
 
 interface Props {
   data: ICategoryStatsGraphResponse | null
@@ -26,23 +27,25 @@ const CategoryStatsBarChart = ({ data }: Props) => {
     <Card>
       <CardHeader>
         <CardTitle>Performance by Category</CardTitle>
+        <CardDescription>Tasks and submissions grouped by category</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
           <BarChart data={formatted} margin={{ top: 20, right: 30, left: 0, bottom: 60 }}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis 
-              dataKey="category" 
+            <CartesianGrid {...chartGridProps} />
+            <XAxis
+              dataKey="category"
               angle={-45}
               textAnchor="end"
               height={100}
+              {...chartAxisProps}
             />
-            <YAxis />
-            <Tooltip content={DarkTooltip} />
-            <Legend />
-            <Bar dataKey="tasks" fill="#3b82f6" name="Tasks" />
-            <Bar dataKey="submissions" fill="#6366f1" name="Submissions" />
-            <Bar dataKey="earnings" fill="#22c55e" name="Earnings" />
+            <YAxis {...chartAxisProps} />
+            <Tooltip content={DarkTooltip} cursor={{ fill: "var(--muted)", opacity: 0.35 }} />
+            <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+            <Bar dataKey="tasks" fill={chartColors.secondary} name="Tasks" radius={[6, 6, 0, 0]} maxBarSize={32} />
+            <Bar dataKey="submissions" fill={chartColors.primary} name="Submissions" radius={[6, 6, 0, 0]} maxBarSize={32} />
+            <Bar dataKey="earnings" fill="color-mix(in oklab, var(--primary) 55%, var(--secondary))" name="Earnings" radius={[6, 6, 0, 0]} maxBarSize={32} />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

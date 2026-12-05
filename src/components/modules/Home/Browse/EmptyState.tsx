@@ -5,17 +5,20 @@ import { Plus, Search } from "lucide-react";
 import Link from "next/link";
 
 const EmptyState = () => (
-  <div className="flex flex-col items-center justify-center py-24 text-center">
-    <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
-      <Search className="w-7 h-7 text-muted-foreground" />
+  <div className="flex flex-col items-center justify-center py-20 text-center">
+    <div className="mb-6 flex size-16 items-center justify-center rounded-2xl border border-border/70 bg-muted/40">
+      <Search className="size-7 text-muted-foreground" />
     </div>
-    <h3 className="font-semibold text-foreground mb-1">No bounties found</h3>
-    <p className="text-sm text-muted-foreground mb-6">
-      Try adjusting your filters or be the first to post one!
+    <h3 className="text-lg font-semibold tracking-tight text-foreground">
+      No bounties found
+    </h3>
+    <p className="mt-2 mb-7 max-w-sm text-sm leading-relaxed text-muted-foreground">
+      Try adjusting your search or filters — or be the first to post one for the
+      community.
     </p>
-    <Button className="gap-2" asChild>
+    <Button asChild className="gap-2 font-semibold">
       <Link href="/post-bounty">
-        <Plus className="w-4 h-4" />
+        <Plus className="size-4" />
         Post a Bounty
       </Link>
     </Button>

@@ -80,7 +80,7 @@ const DataCardPagination = ({ pagination, onPaginationChange, totalRows, totalPa
         <Button
           variant="outline"
           size="sm"
-          className="h-10 w-10 p-0 bg-card/40 backdrop-blur-xl border-border/50 hover:border-primary hover:text-primary"
+          className="h-10 w-10 rounded-lg p-0 border-border/70 bg-card/40 backdrop-blur-sm hover:border-primary/40 hover:text-primary"
           onClick={() => goToPage(currentPage - 1)}
           disabled={!canGoPrevious || isLoading}
         >
@@ -103,9 +103,9 @@ const DataCardPagination = ({ pagination, onPaginationChange, totalRows, totalPa
               variant={isActive ? "default" : "outline"}
               size="sm"
               className={cn(
-                "h-10 w-10 p-0 text-xs cursor-pointer font-bold transition-all",
-                isActive && "bg-primary/10 text-primary border border-primary shadow-[0_0_12px_rgba(0,245,255,0.3)] pointer-events-none",
-                !isActive && "bg-card/40 backdrop-blur-xl border-border/50 hover:border-primary hover:text-primary"
+                "h-10 w-10 rounded-lg p-0 text-xs font-semibold transition-all",
+                isActive && "pointer-events-none border border-primary/40 bg-primary/10 text-primary",
+                !isActive && "border-border/70 bg-card/40 backdrop-blur-sm hover:border-primary/40 hover:text-primary"
               )}
               onClick={() => goToPage(item)}
               disabled={isLoading}
@@ -118,7 +118,7 @@ const DataCardPagination = ({ pagination, onPaginationChange, totalRows, totalPa
         <Button
           variant="outline"
           size="sm"
-          className="h-10 w-10 p-0 cursor-pointer bg-card/40 backdrop-blur-xl border-border/50 hover:border-primary hover:text-primary"
+          className="h-10 w-10 rounded-lg p-0 border-border/70 bg-card/40 backdrop-blur-sm hover:border-primary/40 hover:text-primary"
           onClick={() => goToPage(currentPage + 1)}
           disabled={currentPage >= computedTotalPages || isLoading}
         >
@@ -129,10 +129,10 @@ const DataCardPagination = ({ pagination, onPaginationChange, totalRows, totalPa
       {/* Page Size & Counts */}
       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
         <Select value={pageSizeSelectValue} onValueChange={onPageSizeSelect}>
-          <SelectTrigger className="w-20 h-9 text-xs bg-card/40 backdrop-blur-xl border-border/50" aria-label="Cards per page">
+          <SelectTrigger className="h-9 w-20 text-xs" aria-label="Cards per page">
             <SelectValue placeholder="Limit" />
           </SelectTrigger>
-          <SelectContent className="bg-card/95 backdrop-blur-xl border-border/50">
+          <SelectContent>
             {DEFAULT_PAGE_SIZES.map((size) => (
               <SelectItem key={size} value={String(size)} className="text-xs">{size}</SelectItem>
             ))}

@@ -4,6 +4,7 @@ import QueryProviders from '@/providers/QueryProvider';
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "next-themes";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 const roboto = Roboto({
   variable: "--font-geist-sans",
@@ -26,15 +27,18 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={roboto.className}
+        suppressHydrationWarning
       >
         <ThemeProvider attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange>
-          <QueryProviders>
-            {children}
-            <Toaster position="top-right" richColors />
-          </QueryProviders>
+          <SmoothScrollProvider>
+            <QueryProviders>
+              {children}
+              <Toaster position="top-right" richColors />
+            </QueryProviders>
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

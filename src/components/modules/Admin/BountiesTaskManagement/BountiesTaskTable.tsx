@@ -68,7 +68,6 @@ const BountiesTaskTable = ({ initialQueryString }: { initialQueryString: string 
   })
 
   const tasks = data?.success ? data?.data : []
-  console.log(tasks)
   const meta: PaginationMeta | undefined = data?.success ? data?.meta : undefined
 
   return (

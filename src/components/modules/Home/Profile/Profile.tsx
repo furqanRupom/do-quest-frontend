@@ -4,22 +4,18 @@ import { Profile } from "@/types/profile.types"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
 import {
   Mail,
   MapPin,
   Building2,
   Globe,
-  Calendar,
   Shield,
-  Key,
   Github,
   Twitter,
   Linkedin,
   Instagram,
   Youtube,
-  ArrowUpRight,
-  Circle,
-  Pencil,
   Link2,
   Plus,
   CheckCircle,
@@ -44,6 +40,7 @@ const ProfileCard = ({ profile }: ProfileCardProps) => {
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-US", {
+      timeZone: "UTC",
       month: "long",
       day: "numeric",
       year: "numeric"
@@ -70,224 +67,238 @@ const ProfileCard = ({ profile }: ProfileCardProps) => {
     return "Website"
   }
 
-  // Glass Panel Wrapper
-  const GlassPanel = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-    <div className={`bg-card/80 backdrop-blur-xl border border-border/30 rounded-xl p-6 shadow-lg ${className}`}>
-      {children}
-    </div>
-  )
+  const metaRows = [
+    { label: "Joined At", value: formatDate(profile.createdAt) },
+    { label: "Last Updated", value: formatDate(profile.updatedAt) },
+  ]
 
   return (
-    <div className="min-h-screen bg-transparent py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="relative min-h-screen px-4 py-16 sm:px-6 lg:px-8">
+      {/* Ambient glow */}
+      <div
+        className="pointer-events-none absolute left-1/3 top-0 -z-10 h-[360px] w-[560px] -translate-x-1/2 rounded-full bg-primary/8 blur-[140px]"
+        aria-hidden="true"
+      />
 
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* =========================================
-            LEFT COLUMN - Identity & Account Details
+            LEFT COLUMN — Identity & Account Details
             ========================================= */}
-        <section className="lg:col-span-8 space-y-6">
-          
+        <section className="space-y-6 lg:col-span-8">
           {/* Identity Card */}
-          <div className="relative overflow-hidden bg-card/80 backdrop-blur-xl border border-border/30 rounded-xl p-8 shadow-lg">
-            {/* Left Accent Bar */}
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />
-            
-            <div className="flex flex-col md:flex-row items-center gap-8 pl-4">
-              {/* Avatar Section */}
-              <div className="relative group shrink-0">
-                <Avatar className="h-40 w-40 rounded-xl ring-2 ring-primary/30 shadow-[0_0_20px_rgba(99,102,241,0.15)]">
+          <Card className="relative overflow-hidden border-border/70 bg-card/70 backdrop-blur-sm">
+            <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-secondary" />
+
+            <CardContent className="p-7 sm:p-8">
+              <div className="flex flex-col items-center gap-8 pl-2 md:flex-row md:items-start">
+                {/* Avatar */}
+                <Avatar className="size-32 shrink-0 rounded-2xl ring-2 ring-primary/25 sm:size-36">
                   <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${profile.name}`} />
-                  <AvatarFallback className="text-5xl bg-muted text-muted-foreground">
+                  <AvatarFallback className="rounded-2xl bg-muted text-4xl text-muted-foreground">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
-              </div>
 
-              {/* Info Section */}
-              <div className="flex-grow text-center md:text-left">
-                <div className="mb-4">
-                  <Badge variant="outline" className="font-bold text-primary bg-primary/10 border-primary/20 px-3 py-1 text-xs uppercase tracking-widest">
+                {/* Info */}
+                <div className="flex-grow text-center md:text-left">
+                  <Badge
+                    variant="outline"
+                    className="mb-4 border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary"
+                  >
                     {profile.role}
                   </Badge>
-                </div>
-                <h2 className="text-3xl font-bold text-foreground tracking-tight mb-1">{profile.name}</h2>
-                <p className="text-lg text-muted-foreground font-mono mb-6">@{profile.username}</p>
+                  <h2 className="mb-1 text-3xl font-bold tracking-tight text-foreground">{profile.name}</h2>
+                  <p className="mb-6 font-mono text-sm text-muted-foreground">@{profile.username}</p>
 
-                <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                  <div className="flex items-center gap-2 text-muted-foreground bg-muted/50 px-4 py-2 rounded-lg border border-border/50 text-sm">
-                    <Mail className="h-4 w-4 text-primary" />
-                    <span>{profile.email}</span>
+                  <div className="flex flex-wrap justify-center gap-2.5 md:justify-start">
+                    <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-3.5 py-2 text-sm text-muted-foreground">
+                      <Mail className="size-4 text-primary" />
+                      <span>{profile.email}</span>
+                    </div>
+                    {profile.location && (
+                      <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-3.5 py-2 text-sm text-muted-foreground">
+                        <MapPin className="size-4 text-secondary" />
+                        <span>{profile.location}</span>
+                      </div>
+                    )}
+                    {profile.company && (
+                      <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-3.5 py-2 text-sm text-muted-foreground">
+                        <Building2 className="size-4 text-secondary" />
+                        <span>{profile.company}</span>
+                      </div>
+                    )}
                   </div>
-                  {profile.location && (
-                    <div className="flex items-center gap-2 text-muted-foreground bg-muted/50 px-4 py-2 rounded-lg border border-border/50 text-sm">
-                      <MapPin className="h-4 w-4 text-secondary" />
-                      <span>{profile.location}</span>
-                    </div>
-                  )}
-                  {profile.company && (
-                    <div className="flex items-center gap-2 text-muted-foreground bg-muted/50 px-4 py-2 rounded-lg border border-border/50 text-sm">
-                      <Building2 className="h-4 w-4 text-secondary" />
-                      <span>{profile.company}</span>
-                    </div>
-                  )}
                 </div>
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          {/* Account Details Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+          {/* Detail Panels */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Account Metadata */}
-            <GlassPanel>
-              <div className="flex items-center gap-3 border-b border-border/50 pb-4 mb-4">
-                <Settings className="h-5 w-5 text-secondary" />
-                <h3 className="text-lg font-bold text-foreground">Account Metadata</h3>
-              </div>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Joined At</span>
-                  <span className="text-sm font-medium text-foreground">{formatDate(profile.createdAt)}</span>
+            <Card className="border-border/70 bg-card/70 backdrop-blur-sm">
+              <CardContent className="p-6">
+                <div className="mb-4 flex items-center gap-3 border-b border-border/50 pb-4">
+                  <Settings className="size-5 text-secondary" />
+                  <h3 className="text-base font-semibold text-foreground">Account Metadata</h3>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Last Updated</span>
-                  <span className="text-sm font-medium text-foreground">{formatDate(profile.updatedAt)}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform Role</span>
-                  <div className="flex items-center gap-2 text-primary">
-                    <Shield className="h-4 w-4" />
-                    <span className="text-sm font-bold">{profile.role}</span>
+                <div className="space-y-4">
+                  {metaRows.map((row) => (
+                    <div key={row.label} className="flex items-center justify-between gap-4">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                        {row.label}
+                      </span>
+                      <span className="text-sm font-medium text-foreground">{row.value}</span>
+                    </div>
+                  ))}
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      Platform Role
+                    </span>
+                    <div className="flex items-center gap-2 text-primary">
+                      <Shield className="size-4" />
+                      <span className="text-sm font-semibold">{profile.role}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </GlassPanel>
+              </CardContent>
+            </Card>
 
             {/* Security & Payouts */}
-            <GlassPanel>
-              <div className="flex items-center gap-3 border-b border-border/50 pb-4 mb-4">
-                <Lock className="h-5 w-5 text-primary" />
-                <h3 className="text-lg font-bold text-foreground">Security & Payouts</h3>
-              </div>
-              <div className="space-y-4">
-                {/* Stripe Payouts Status */}
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Stripe Connect</span>
-                  {profile.payoutsEnabled ? (
-                    <span className="flex items-center gap-1.5 text-primary bg-primary/10 border border-primary/20 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
-                      <CheckCircle className="h-3 w-3" />
-                      Enabled
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1.5 text-destructive bg-destructive/10 border border-destructive/20 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
-                      <AlertCircle className="h-3 w-3" />
-                      Setup Required
-                    </span>
-                  )}
+            <Card className="border-border/70 bg-card/70 backdrop-blur-sm">
+              <CardContent className="p-6">
+                <div className="mb-4 flex items-center gap-3 border-b border-border/50 pb-4">
+                  <Lock className="size-5 text-primary" />
+                  <h3 className="text-base font-semibold text-foreground">Security & Payouts</h3>
                 </div>
+                <div className="space-y-4">
+                  {/* Stripe Payouts Status */}
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      Stripe Connect
+                    </span>
+                    {profile.payoutsEnabled ? (
+                      <span className="flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                        <CheckCircle className="size-3" />
+                        Enabled
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5 rounded-full border border-destructive/25 bg-destructive/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-destructive">
+                        <AlertCircle className="size-3" />
+                        Setup Required
+                      </span>
+                    )}
+                  </div>
 
-                {/* Security/Password Status */}
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Security Status</span>
-                  {profile.needPasswordChange ? (
-                    <span className="flex items-center gap-1.5 text-destructive bg-destructive/10 border border-destructive/20 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
-                      <AlertCircle className="h-3 w-3" />
-                      Update Needed
+                  {/* Security/Password Status */}
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      Security Status
                     </span>
-                  ) : (
-                    <span className="flex items-center gap-1.5 text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
-                      <CheckCircle className="h-3 w-3" />
-                      Secured
-                    </span>
-                  )}
-                </div>
+                    {profile.needPasswordChange ? (
+                      <span className="flex items-center gap-1.5 rounded-full border border-destructive/25 bg-destructive/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-destructive">
+                        <AlertCircle className="size-3" />
+                        Update Needed
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                        <CheckCircle className="size-3" />
+                        Secured
+                      </span>
+                    )}
+                  </div>
 
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">2FA Status</span>
-                  <span className="text-sm font-medium text-foreground">Active</span>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      2FA Status
+                    </span>
+                    <span className="text-sm font-medium text-foreground">Active</span>
+                  </div>
                 </div>
-              </div>
-            </GlassPanel>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
         {/* =========================================
-            RIGHT COLUMN - Connections & Stats
+            RIGHT COLUMN — Connections & Stats
             ========================================= */}
-        <aside className="lg:col-span-4 space-y-6">
-          
+        <aside className="space-y-6 lg:col-span-4">
           {/* Connected Accounts */}
-          <div className="relative overflow-hidden bg-card/80 backdrop-blur-xl border border-border/30 rounded-xl p-6 shadow-lg">
-            {/* Top Gradient Bar */}
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary" />
-            
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-bold text-foreground">Connections</h3>
-              <Link2 className="h-5 w-5 text-muted-foreground" />
-            </div>
+          <Card className="relative overflow-hidden border-border/70 bg-card/70 backdrop-blur-sm">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-primary to-secondary" />
 
-            <div className="space-y-3">
-              {profile.socialLinks && profile.socialLinks.length > 0 ? (
-                profile.socialLinks.map((link, index) => {
-                  const Icon = getSocialIcon(link)
-                  const platform = getSocialPlatform(link)
+            <CardContent className="p-6">
+              <div className="mb-6 flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-foreground">Connections</h3>
+                <Link2 className="size-5 text-muted-foreground" />
+              </div>
 
-                  return (
-                    <a
-                      key={index}
-                      href={link.startsWith("http") ? link : `https://${link}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between p-4 rounded-lg border border-border/30 bg-card/60 hover:bg-card hover:border-primary/40 transition-all group"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 bg-muted rounded flex items-center justify-center">
-                          <Icon className="h-5 w-5 text-foreground" />
+              <div className="space-y-3">
+                {profile.socialLinks && profile.socialLinks.length > 0 ? (
+                  profile.socialLinks.map((link, index) => {
+                    const Icon = getSocialIcon(link)
+                    const platform = getSocialPlatform(link)
+
+                    return (
+                      <a
+                        key={index}
+                        href={link.startsWith("http") ? link : `https://${link}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between rounded-xl border border-border/60 bg-card/60 p-3.5 transition-all hover:border-primary/40 hover:bg-card"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="flex size-10 items-center justify-center rounded-lg border border-border/60 bg-muted/60 text-foreground">
+                            <Icon className="size-5" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold text-foreground">{platform}</p>
+                            <p className="max-w-[140px] truncate text-xs text-muted-foreground">
+                              {link.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-sm font-bold text-foreground">{platform}</p>
-                          <p className="text-xs text-muted-foreground truncate max-w-[120px]">
-                            {link.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                          </p>
-                        </div>
-                      </div>
-                      <CheckCircle className="h-5 w-5 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  )
-                })
-              ) : (
-                <p className="text-sm text-muted-foreground text-center py-4">No accounts linked.</p>
-              )}
+                        <CheckCircle className="size-5 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
+                      </a>
+                    )
+                  })
+                ) : (
+                  <p className="py-4 text-center text-sm text-muted-foreground">No accounts linked.</p>
+                )}
 
-              {/* Connect New Button */}
-              <Link  href="/settings">
-              <Button 
-                variant="outline"
-                className="w-full cursor-pointer mt-4 flex items-center justify-center gap-2 py-6 rounded-lg border-2 border-dashed border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all font-bold uppercase tracking-widest text-xs"
-              >
-                <Plus className="h-4 w-4" />
-                Link New Platform
-              </Button>
-            </Link>
-            </div>
-          </div>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="mt-2 h-11 w-full cursor-pointer border-dashed border-border/70 text-xs font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  <Link href="/settings">
+                    <Plus className="size-4" />
+                    Link New Platform
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Ecosystem Influence / Stats */}
-          <div className="bg-gradient-to-br from-card/80 to-primary/5 backdrop-blur-xl border border-primary/10 rounded-xl p-6 shadow-lg">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
-              Ecosystem Influence
-            </h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 bg-background/20 rounded-lg border border-border/20">
-                <p className="text-2xl font-black text-primary font-sans tracking-tight">124</p>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Quests Won</p>
+          <Card className="border-primary/15 bg-gradient-to-br from-card/80 to-primary/5 backdrop-blur-sm">
+            <CardContent className="p-6">
+              <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                Ecosystem Influence
+              </h3>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-border/50 bg-background/30 p-4">
+                  <p className="text-2xl font-bold tracking-tight text-primary">124</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">Quests Won</p>
+                </div>
+                <div className="rounded-xl border border-border/50 bg-background/30 p-4">
+                  <p className="text-2xl font-bold tracking-tight text-secondary">98%</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">Reliability</p>
+                </div>
               </div>
-              <div className="p-4 bg-background/20 rounded-lg border border-border/20">
-                <p className="text-2xl font-black text-secondary font-sans tracking-tight">98%</p>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Reliability</p>
-              </div>
-            </div>
-          </div>
-
+            </CardContent>
+          </Card>
         </aside>
       </div>
     </div>

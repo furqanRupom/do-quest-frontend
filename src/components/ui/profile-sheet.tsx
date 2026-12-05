@@ -30,7 +30,7 @@ export const ProfileSheet: React.FC<ProfileSheetProps> = ({
 
   const navActions = [
     {
-      href: `/${profile.role.toLocaleLowerCase()}/dashboard`,
+      href: `/${profile.role.toLowerCase()}/dashboard`,
       label: "Dashboard",
       icon: <LayoutDashboard className="w-4 h-4" />,
     },

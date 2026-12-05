@@ -2,6 +2,7 @@
 
 import StatsCard from "@/components/shared/StatsCard"
 import TasksBountiesBarChart from "@/components/shared/TasksBountiesBarChart"
+import Reveal from "@/components/animations/Reveal"
 import { getDashboardData, getTasksBounteisBarChartData } from "@/services/dashboard.service"
 import { ApiResponse } from "@/types/api.types"
 import { ICountTotals } from "@/types/dashboard.types"
@@ -22,19 +23,19 @@ const AdminDashboardContent = () => {
   const { data } = adminDashboardData as ApiResponse<ICountTotals>;
   const barChartData = adminDashboardBarData as ApiResponse<any>;
   return (
-    <section>
+    <section className="space-y-8">
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-20">
-        <StatsCard title="Total Tasks and Bounties" value={data.tasks} iconName="CalenderDays" description="Total number of tasks and bounties" />
-
-
-        <StatsCard title="Total Submissions" value={data.submissions} iconName="CalenderDays" description="Total number of submissions " />
+      <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
+        <StatsCard title="Total Tasks and Bounties" value={data?.tasks ?? 0} iconName="CalenderDays" description="Total number of tasks and bounties" />
 
 
-        <StatsCard title="Total Users" value={data.users} iconName="CalenderDays" description="Total Users" />
-      </div>
-      <div className="pt-20">
+        <StatsCard title="Total Submissions" value={data?.submissions ?? 0} iconName="CalenderDays" description="Total number of submissions" />
 
+
+        <StatsCard title="Total Users" value={data?.users ?? 0} iconName="CalenderDays" description="Total registered users" />
+      </Reveal>
+
+      <div>
         <TasksBountiesBarChart data={barChartData?.data} />
       </div>
     </section>

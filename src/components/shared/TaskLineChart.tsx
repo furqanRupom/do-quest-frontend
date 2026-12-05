@@ -6,9 +6,11 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
+  CartesianGrid,
 } from "recharts"
-import { Card, CardHeader, CardTitle, CardContent } from "../ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { DarkTooltip } from "./charts/DarkToolTip"
+import { chartAxisProps, chartColors, chartGridProps } from "./charts/chartTheme"
 
 interface Props {
   data: ITimeSeriesCount[]
@@ -24,19 +26,23 @@ const TaskLineChart = ({ data }: Props) => {
     <Card>
       <CardHeader>
         <CardTitle>Tasks Created</CardTitle>
+        <CardDescription>New tasks created over time</CardDescription>
       </CardHeader>
 
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={formatted}>
-            <XAxis dataKey="date" />
-            <YAxis allowDecimals={false} />
+          <LineChart data={formatted} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+            <CartesianGrid {...chartGridProps} />
+            <XAxis dataKey="date" {...chartAxisProps} />
+            <YAxis allowDecimals={false} {...chartAxisProps} />
             <Tooltip content={DarkTooltip} />
             <Line
               type="monotone"
               dataKey="tasks"
-              stroke="#3b82f6"
-              strokeWidth={2}
+              stroke={chartColors.secondary}
+              strokeWidth={2.5}
+              dot={false}
+              activeDot={{ r: 4, strokeWidth: 0, fill: chartColors.secondary }}
             />
           </LineChart>
         </ResponsiveContainer>

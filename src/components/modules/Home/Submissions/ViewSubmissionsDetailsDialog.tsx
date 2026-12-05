@@ -38,15 +38,15 @@ const formatDateTime = (value?: string) => {
 const getStatusColor = (status: SubmissionStatus | string) => {
   switch (status) {
     case SubmissionStatus.pending:
-      return "text-blue-600 dark:text-blue-400"
+      return "text-muted-foreground"
     case SubmissionStatus.approved:
-      return "text-green-600 dark:text-green-400"
+      return "text-primary"
     case SubmissionStatus.rejected:
-      return "text-red-600 dark:text-red-400"
+      return "text-destructive"
     case SubmissionStatus.revision_requested:
-      return "text-amber-600 dark:text-amber-400"
+      return "text-secondary"
     default:
-      return "text-gray-600 dark:text-gray-400"
+      return "text-muted-foreground"
   }
 }
 
@@ -103,12 +103,12 @@ export default function ViewSubmissionDetailsDialog({
 
             {/* Revision Note (Conditionally Rendered) */}
             {submission.revisionNote && (
-              <div className="rounded-lg border border-amber-200 dark:border-amber-800 p-4 bg-amber-50/50 dark:bg-amber-900/10">
+              <div className="rounded-lg border border-secondary/30 bg-secondary/5 p-4">
                 <div className="flex items-start gap-3">
-                  <MessageSquare className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+                  <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
                   <div>
-                    <h3 className="font-semibold text-amber-900 dark:text-amber-200 mb-1">Revision Requested</h3>
-                    <p className="text-sm text-amber-800 dark:text-amber-300 whitespace-pre-wrap">
+                    <h3 className="mb-1 font-semibold text-secondary">Revision Requested</h3>
+                    <p className="whitespace-pre-wrap text-sm text-foreground/80">
                       {submission.revisionNote}
                     </p>
                   </div>
@@ -118,12 +118,12 @@ export default function ViewSubmissionDetailsDialog({
 
             {/* Rejection Reason (Conditionally Rendered) */}
             {submission.rejectionReason && (
-              <div className="rounded-lg border border-red-200 dark:border-red-800 p-4 bg-red-50/50 dark:bg-red-900/10">
+              <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
                   <div>
-                    <h3 className="font-semibold text-red-900 dark:text-red-200 mb-1">Rejection Reason</h3>
-                    <p className="text-sm text-red-800 dark:text-red-300 whitespace-pre-wrap">
+                    <h3 className="mb-1 font-semibold text-destructive">Rejection Reason</h3>
+                    <p className="whitespace-pre-wrap text-sm text-foreground/80">
                       {submission.rejectionReason}
                     </p>
                   </div>
@@ -184,10 +184,10 @@ export default function ViewSubmissionDetailsDialog({
                       href={attachment}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 p-3 rounded-md border bg-muted/30 hover:bg-muted/60 hover:border-blue-300 dark:hover:border-blue-700 transition-colors group"
+                      className="group flex items-center gap-3 rounded-md border bg-muted/30 p-3 transition-colors hover:border-primary/40 hover:bg-muted/60"
                     >
-                      <ExternalLink className="w-4 h-4 shrink-0 text-muted-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
-                      <span className="text-sm truncate text-blue-600 dark:text-blue-400 group-hover:underline decoration-blue-400">
+                      <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                      <span className="truncate text-sm text-primary group-hover:underline">
                         {attachment}
                       </span>
                     </a>

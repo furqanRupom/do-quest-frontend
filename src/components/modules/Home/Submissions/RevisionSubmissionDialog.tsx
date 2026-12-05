@@ -102,9 +102,9 @@ export default function RevisionSubmissionDialog({
         <ScrollArea className="max-h-[calc(90vh-5rem)]">
           <div className="px-6 py-5">
             {/* Submission Info */}
-            <div className="mb-6 p-4 rounded-lg border bg-blue-50/50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-800">
-              <p className="text-sm text-blue-900 dark:text-blue-200"><span className="font-medium">Task:</span> {typeof submission.task === "string" ? submission.task : submission.task?.title}</p>
-              <p className="text-sm mt-1 text-blue-900 dark:text-blue-200"><span className="font-medium">User:</span> {typeof submission.user === "string" ? submission.user : submission.user?.username}</p>
+            <div className="mb-6 rounded-lg border border-secondary/30 bg-secondary/5 p-4">
+              <p className="text-sm text-foreground/80"><span className="font-medium text-foreground">Task:</span> {typeof submission.task === "string" ? submission.task : submission.task?.title}</p>
+              <p className="mt-1 text-sm text-foreground/80"><span className="font-medium text-foreground">User:</span> {typeof submission.user === "string" ? submission.user : submission.user?.username}</p>
             </div>
 
             {/* Current Message Preview */}
@@ -136,9 +136,9 @@ export default function RevisionSubmissionDialog({
               </form.Field>
 
               {/* Help Text */}
-              <div className="p-3 rounded-lg bg-blue-50/50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800">
-                <p className="text-xs text-blue-700 dark:text-blue-300">
-                  <span className="font-medium">Tip:</span> Be clear and specific about what changes are needed. The user will be able to resubmit based on your feedback.
+              <div className="rounded-lg border border-primary/25 bg-primary/5 p-3">
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-medium text-primary">Tip:</span> Be clear and specific about what changes are needed. The user will be able to resubmit based on your feedback.
                 </p>
               </div>
 

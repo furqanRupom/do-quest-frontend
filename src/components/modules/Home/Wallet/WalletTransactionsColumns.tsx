@@ -6,8 +6,6 @@ import {
   TransactionStatus, 
   TransactionType 
 } from "@/types/wallet.types"
-import { DataTableFilterConfig } from "@/components/shared/table/DataTableFilters"
-
 
 // ── Columns ────────────────────────────────────────────────────────────────
 
@@ -18,7 +16,7 @@ export const walletTransactionColumns: ColumnDef<IWalletTransaction>[] = [
     cell: ({ row }) => {
       const date = row.getValue("createdAt") as string
       return date 
-        ? new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+        ? new Date(date).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" })
         : "—"
     },
   },
@@ -43,7 +41,7 @@ export const walletTransactionColumns: ColumnDef<IWalletTransaction>[] = [
       const display = `${isCredit ? "+" : "-"}$${Math.abs(amount / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`
 
       return (
-        <span className={cn("font-bold", isCredit ? "text-emerald-500" : "text-foreground")}>
+        <span className={cn("font-semibold tabular-nums", isCredit ? "text-primary" : "text-foreground")}>
           {display}
         </span>
       )
@@ -63,7 +61,7 @@ export const walletTransactionColumns: ColumnDef<IWalletTransaction>[] = [
         },
         [TransactionStatus.pending]: {
           label: "Pending",
-          className: "border-amber-400/40 bg-amber-400/10 text-amber-500 hover:bg-amber-400/20",
+          className: "border-secondary/40 bg-secondary/10 text-secondary hover:bg-secondary/20",
         },
         [TransactionStatus.failed]: {
           label: "Failed",
@@ -79,7 +77,7 @@ export const walletTransactionColumns: ColumnDef<IWalletTransaction>[] = [
       return (
         <Badge 
           variant="outline" 
-          className={cn("text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full", config.className)}
+          className={cn("rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider", config.className)}
         >
           {config.label}
         </Badge>

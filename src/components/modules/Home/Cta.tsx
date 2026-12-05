@@ -1,67 +1,79 @@
-import React from 'react';
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Star, Rocket, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import Reveal from "@/components/animations/Reveal";
 
 const Cta = () => {
-    return (
-        <section className="py-24 relative bg-background overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 relative z-10">
-                {/* Clean Card using Theme Variables */}
-                <div className="bg-card border border-border rounded-3xl p-10 md:p-16 text-center shadow-xl relative overflow-hidden">
+  return (
+    <section className="relative overflow-hidden py-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
+        <Reveal>
+          <div className="ring-glow relative overflow-hidden rounded-3xl border border-border/70 bg-card/70 p-10 text-center backdrop-blur-xl md:p-16">
+            {/* Accent top glow */}
+            <div
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute left-1/2 top-0 h-64 w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[90px]"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute bottom-0 right-0 h-64 w-64 translate-x-1/3 translate-y-1/3 rounded-full bg-secondary/10 blur-[100px]"
+              aria-hidden="true"
+            />
 
-                    {/* Solid Primary Accent Top Bar */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-primary rounded-b" />
+            <h2 className="relative mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+              Ready to Elevate Your{" "}
+              <span className="text-gradient">Development Workflow</span>?
+            </h2>
 
-                    <h2 className="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-6">
-                        Ready to Elevate Your{" "}
-                        <span className="text-primary">
-                            Development Workflow
-                        </span>
-                        ?
-                    </h2>
+            <p className="relative mx-auto mt-5 mb-9 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              Join top developers building high-performance applications. Start
+              your journey today and accelerate your projects with modern tools.
+            </p>
 
-                    <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-                        Join top developers building high-performance applications. Start your journey today and accelerate your projects with modern tools.
-                    </p>
+            <div className="relative flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg" className="h-12 gap-2 px-8 text-base font-semibold">
+                <Link href="/browse">
+                  <Rocket className="size-5" />
+                  Get Started
+                </Link>
+              </Button>
 
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                        {/* Primary Action Button */}
-                        <Button
-                            size="lg"
-                            className="bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-all duration-200 flex items-center gap-2 text-base py-6 px-8 rounded-xl"
-                        >
-                            <Rocket className="h-5 w-5" />
-                            Get Started
-                        </Button>
-
-                        {/* Secondary Outline Button */}
-                        <Button
-                            size="lg"
-                            variant="outline"
-                            className="border-border bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground font-bold flex items-center gap-2 text-base py-6 px-8 rounded-xl transition-all duration-200"
-                        >
-                            Explore Features
-                            <ArrowRight className="h-4 w-4" />
-                        </Button>
-                    </div>
-
-                    {/* Stats Section */}
-                    <div className="mt-14 pt-8 border-t border-border flex flex-col sm:flex-row justify-center items-center gap-8 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                            <Star className="h-4 w-4 text-primary fill-primary" />
-                            <span className="font-bold text-foreground">4.9/5</span> Rating
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="font-bold text-foreground">10,000+</span> Active Developers
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className="font-bold text-foreground">99.9%</span> Uptime SLA
-                        </div>
-                    </div>
-                </div>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 gap-2 border-border/80 bg-transparent px-8 text-base font-semibold hover:border-primary/40"
+              >
+                <Link href="/post-bounty">
+                  Explore Features
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
             </div>
-        </section>
-    );
+
+            <div className="relative mt-12 flex flex-col items-center justify-center gap-6 border-t border-border/70 pt-8 text-sm text-muted-foreground sm:flex-row sm:gap-10">
+              <div className="flex items-center gap-2">
+                <Star className="size-4 fill-primary text-primary" />
+                <span className="font-semibold text-foreground">4.9/5</span> Rating
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-foreground">10,000+</span>{" "}
+                Active Developers
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-foreground">99.9%</span> Uptime
+                SLA
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 };
 
 export default Cta;

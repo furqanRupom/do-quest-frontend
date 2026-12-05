@@ -3,21 +3,19 @@ import { Skeleton } from "../ui/skeleton";
 
 export function WalletPayoutsSkeleton() {
   return (
-    <div className="mb-16">
-      <Card className="bg-card border-border backdrop-blur-xl">
-        <CardContent className="p-8">
-          <div className="flex items-start gap-4 mb-6">
-            <Skeleton className="w-12 h-12 rounded-full flex-shrink-0 mt-1" />
-            <div className="flex-1 space-y-3">
-              <Skeleton className="h-6 w-24" />
-              <Skeleton className="h-4 w-64" />
-            </div>
+    <Card className="h-full border-border/70 bg-card/70 backdrop-blur-sm">
+      <CardContent className="p-6">
+        <div className="mb-6 flex items-start gap-4">
+          <Skeleton className="mt-1 size-11 shrink-0 rounded-xl" />
+          <div className="flex-1 space-y-3">
+            <Skeleton className="h-6 w-24" />
+            <Skeleton className="h-4 w-64" />
           </div>
-          <div className="pt-4 border-t border-border space-y-4">
-            <Skeleton className="h-12 w-full rounded-lg" />
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+        <div className="space-y-4 border-t border-border/60 pt-5">
+          <Skeleton className="h-10 w-full rounded-lg" />
+        </div>
+      </CardContent>
+    </Card>
   );
 }

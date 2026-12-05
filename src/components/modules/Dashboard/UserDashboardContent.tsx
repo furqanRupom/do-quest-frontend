@@ -36,14 +36,14 @@ const UserDashboardContent = () => {
 
 
   return (
-    <section className="space-y-10 py-12">
+    <section className="space-y-6">
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <SubmissionsBarChart data={submissionGraph?.data || []} />
         <EarningsLineChart data={earningsGraph?.data || []} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <EarningsVsSpendingChart
           earningsData={earningsGraph?.data || []}
           spendingData={spendingGraph?.data || []}

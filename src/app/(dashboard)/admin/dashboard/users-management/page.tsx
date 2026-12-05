@@ -1,6 +1,7 @@
 import UsersTable from "@/components/modules/Admin/UsersManagement/UsersTable"
 import { retriveAllUsers } from "@/services/user.service"
 import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query"
+import PageHeader from "@/components/shared/PageHeader"
 
 const UsersTaskManagementPage = async ({
   searchParams,
@@ -36,6 +37,11 @@ const UsersTaskManagementPage = async ({
   })
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <PageHeader
+        eyebrow="Admin"
+        title="Users Management"
+        description="Review, verify, and manage every account across the platform."
+      />
       <UsersTable initialQueryString={queryString} />
     </HydrationBoundary>
   )

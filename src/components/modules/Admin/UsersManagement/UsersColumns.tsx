@@ -3,13 +3,29 @@ import { Badge } from "@/components/ui/badge"
 import { IUser } from "@/types/user.types"
 import { ColumnDef } from "@tanstack/react-table"
 
+const formatLabel = (value?: string) => {
+    if (!value) return "—"
+    return value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+const getRoleConfig = (role: string) => {
+    switch (role?.toUpperCase()) {
+        case "ADMIN":
+            return "border-secondary/40 bg-secondary/10 text-secondary"
+        case "USER":
+            return "border-primary/40 bg-primary/10 text-primary"
+        default:
+            return "border-border bg-muted text-muted-foreground"
+    }
+}
+
 export const UsersColumns: ColumnDef<IUser>[] = [
     {
         id: "name",
         accessorKey: "name",
         header: "Name",
         cell: ({ row }) => (
-            <span className="font-medium line-clamp-1">
+            <span className="line-clamp-1 font-medium">
                 {row.original.name}
             </span>
         ),
@@ -39,8 +55,11 @@ export const UsersColumns: ColumnDef<IUser>[] = [
         accessorKey: "role",
         header: "Role",
         cell: ({ row }) => (
-            <Badge variant="outline" className="capitalize">
-                {row.original.role}
+            <Badge
+                variant="outline"
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getRoleConfig(row.original.role)}`}
+            >
+                {formatLabel(row.original.role)}
             </Badge>
         ),
     },
@@ -69,7 +88,14 @@ export const UsersColumns: ColumnDef<IUser>[] = [
         accessorKey: "isDeleted",
         header: "Account Status",
         cell: ({ row }) => (
-            <Badge variant={row.original.isDeleted ? "destructive" : "default"}>
+            <Badge
+                variant="outline"
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    row.original.isDeleted
+                        ? "border-destructive/40 bg-destructive/10 text-destructive"
+                        : "border-primary/40 bg-primary/10 text-primary"
+                }`}
+            >
                 {row.original.isDeleted ? "Deleted" : "Active"}
             </Badge>
         ),
@@ -79,7 +105,14 @@ export const UsersColumns: ColumnDef<IUser>[] = [
         accessorKey: "needPasswordChange",
         header: "Password Change",
         cell: ({ row }) => (
-            <Badge variant={row.original.needPasswordChange ? "secondary" : "outline"}>
+            <Badge
+                variant="outline"
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    row.original.needPasswordChange
+                        ? "border-secondary/40 bg-secondary/10 text-secondary"
+                        : "border-border bg-muted text-muted-foreground"
+                }`}
+            >
                 {row.original.needPasswordChange ? "Required" : "Not Required"}
             </Badge>
         ),
@@ -90,7 +123,7 @@ export const UsersColumns: ColumnDef<IUser>[] = [
         header: "Created",
         cell: ({ row }) => {
             if (!row.original.createdAt) {
-                return <span className="text-muted-foreground">N/A</span>
+                return <span className="text-sm text-muted-foreground">N/A</span>
             }
             return (
                 <DateCell

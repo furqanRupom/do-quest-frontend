@@ -21,23 +21,28 @@ const UserDropdown = ({ userInfo }: UserDropdownProps) => {
   return (
     <DropdownMenu>
         <DropdownMenuTrigger asChild>
-            <Button variant={"outline"} size={"icon"} className="rounded-full">
+            <Button
+              variant={"outline"}
+              size={"icon"}
+              className="rounded-full border-primary/25 bg-primary/10 text-primary hover:bg-primary/15"
+              aria-label="Open user menu"
+            >
                 <span className="text-sm font-semibold">
                     {userInfo.name.charAt(0).toUpperCase()}
                 </span>
             </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align={"end"} className="w-56">
+        <DropdownMenuContent align={"end"} className="w-60">
             <DropdownMenuLabel>
                 <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium">
+                    <p className="text-sm font-semibold text-foreground">
                         {userInfo.name}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="truncate text-xs text-muted-foreground">
                         {userInfo.email}
                     </p>
-                    <p className="text-xs text-primary capitalize">
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-primary">
                         {userInfo.role.toLowerCase().replace("_", " ")}
                     </p>
                 </div>
@@ -45,14 +50,14 @@ const UserDropdown = ({ userInfo }: UserDropdownProps) => {
 
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem asChild className="hover:bg-gray-50 dark:hover:bg-gray-800/50 focus:bg-gray-50 dark:focus:bg-gray-800/50">
+            <DropdownMenuItem asChild>
                 <Link href={"/profile"} className="w-full cursor-pointer">
                     <User className="mr-2 h-4 w-4" />
                     My Profile
                 </Link>
             </DropdownMenuItem>
 
-            <DropdownMenuItem asChild className="hover:bg-gray-50 dark:hover:bg-gray-800/50 focus:bg-gray-50 dark:focus:bg-gray-800/50">
+            <DropdownMenuItem asChild>
                 <Link href={"/settings"} className="w-full cursor-pointer">
                     <Key className="mr-2 h-4 w-4" />
                     Change Password
@@ -61,9 +66,10 @@ const UserDropdown = ({ userInfo }: UserDropdownProps) => {
 
             <DropdownMenuSeparator />
 
-            <DropdownMenuItem 
-              onClick={handleLogout} 
-              className="cursor-pointer text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 focus:bg-red-50 dark:focus:bg-red-900/20"
+            <DropdownMenuItem
+              variant="destructive"
+              onClick={handleLogout}
+              className="cursor-pointer"
             >
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout

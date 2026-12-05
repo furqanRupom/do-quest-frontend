@@ -120,26 +120,26 @@ export default function ResubmitSubmissionModal({
         <ScrollArea className="max-h-[calc(90vh-5rem)]">
           <div className="px-6 py-5">
             {/* Previous Feedback */}
-            <div className="mb-6 p-4 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-900/10">
-              <h4 className="font-semibold text-amber-900 dark:text-amber-200 mb-2">
+            <div className="mb-6 rounded-lg border border-secondary/30 bg-secondary/5 p-4">
+              <h4 className="mb-2 font-semibold text-secondary">
                 Feedback to Address
               </h4>
               {submission.revisionNote && (
                 <div className="mb-3">
-                  <p className="text-sm text-amber-800 dark:text-amber-300 mb-1">
-                    <span className="font-medium">Revision Note:</span>
+                  <p className="mb-1 text-sm text-foreground/80">
+                    <span className="font-medium text-foreground">Revision Note:</span>
                   </p>
-                  <p className="text-sm text-amber-700 dark:text-amber-400 whitespace-pre-wrap">
+                  <p className="whitespace-pre-wrap text-sm text-foreground/80">
                     {submission.revisionNote}
                   </p>
                 </div>
               )}
               {submission.rejectionReason && (
                 <div>
-                  <p className="text-sm text-red-800 dark:text-red-300 mb-1">
+                  <p className="mb-1 text-sm text-destructive">
                     <span className="font-medium">Rejection Reason:</span>
                   </p>
-                  <p className="text-sm text-red-700 dark:text-red-400 whitespace-pre-wrap">
+                  <p className="whitespace-pre-wrap text-sm text-foreground/80">
                     {submission.rejectionReason}
                   </p>
                 </div>
@@ -222,7 +222,7 @@ export default function ResubmitSubmissionModal({
                                 href={attachment}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex-1 truncate text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline underline-offset-2"
+                                className="flex-1 truncate text-sm text-primary underline underline-offset-2 hover:text-primary/80"
                               >
                                 {attachment}
                               </a>
